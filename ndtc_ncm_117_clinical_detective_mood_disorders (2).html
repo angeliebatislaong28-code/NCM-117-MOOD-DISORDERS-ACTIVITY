@@ -1,0 +1,2346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NDTC · NCM 117 / SIMULATION UNIT — CLINICAL DETECTIVE / CASE FILES: MOOD DISORDERS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-header: #0f2732;
+      --bg-surface: #eef3f6;
+      --accent-teal: #1a5c6b;
+      --accent-teal-hover: #144854;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-surface);
+      color: #0f172a;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #e2e8f0;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #64748b;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; }
+      .print-shadow-none { box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-[#1a5c6b] selection:text-white">
+
+  <!-- TOP CLINICAL HEADER BAR (#0f2732) -->
+  <header class="bg-[#0f2732] text-white border-b border-slate-800 sticky top-0 z-30 shadow-md">
+    <div class="max-w-[1600px] mx-auto px-4 sm:px-6 py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-[#1a5c6b] border border-teal-400/30 flex items-center justify-center shrink-0 shadow-inner">
+          <svg class="w-6 h-6 text-teal-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+        </div>
+        <div>
+          <div class="text-[11px] font-bold tracking-[0.14em] text-teal-300 uppercase">
+            NDTC · NCM 117 / SIMULATION UNIT
+          </div>
+          <h1 class="text-sm sm:text-base md:text-lg font-extrabold tracking-tight text-white leading-tight">
+            CLINICAL DETECTIVE / CASE FILES — MOOD DISORDERS
+          </h1>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
+        <span id="pill-case" class="px-3 py-1.5 rounded-full bg-slate-800/90 border border-slate-700 text-slate-200 font-mono-code">
+          SHIFT STANDBY · 5 CASES
+        </span>
+        <span id="pill-progress" class="px-3 py-1.5 rounded-full bg-[#1a5c6b]/60 border border-teal-500/40 text-teal-100 font-mono-code">
+          CHALLENGES: 0 / 25
+        </span>
+        <button
+          type="button"
+          id="btn-top-sheets-setup"
+          onclick="openSheetsSetupModal()"
+          class="no-print px-3.5 py-2 rounded-full bg-slate-800 hover:bg-[#1a5c6b] border border-teal-400/40 text-teal-100 transition flex items-center gap-1.5 cursor-pointer"
+          title="Configure Google Apps Script Web App URL for automatic score logging"
+        >
+          <svg class="w-3.5 h-3.5 text-teal-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4" />
+          </svg>
+          <span id="top-sheets-badge">Sheets Setup</span>
+        </button>
+        <span class="px-3 py-1.5 rounded-full bg-emerald-950/80 border border-emerald-500/40 text-emerald-300 flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          TRAINING WORKSTATION
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN APPLICATION CONTAINER -->
+  <main class="flex-1 max-w-[1600px] w-full mx-auto px-4 sm:px-6 py-5">
+
+    <!-- =====================================================================
+         SCREEN 1: SHIFT BRIEFING & DUTY REGISTRATION
+    ====================================================================== -->
+    <section id="screen-briefing" class="max-w-5xl mx-auto my-2 sm:my-6 space-y-6 animate-fade-in">
+      <div class="bg-gradient-to-br from-[#0f2732] via-[#133846] to-[#1a5c6b] text-white rounded-2xl p-6 sm:p-9 shadow-xl border border-teal-800/60 relative overflow-hidden">
+        <div class="absolute -right-12 -top-12 w-64 h-64 rounded-full bg-teal-400/10 blur-2xl pointer-events-none"></div>
+        <div class="relative z-10 space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-950/70 border border-teal-400/30 text-teal-200 text-xs font-bold tracking-wider uppercase">
+            <span>SHIFT BRIEFING / FIVE PATIENTS — MOOD DISORDERS UNIT</span>
+          </div>
+          <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white">
+            Your clinical shift starts here.
+          </h2>
+          <p class="text-slate-200 text-sm sm:text-base leading-relaxed max-w-3xl">
+            You are reporting for psychiatric-mental health nursing duty at the <strong>Notre Dame of Tacurong College (NDTC) NCM 117 Simulation Unit</strong>. Review patient charts, evaluate symptoms and DSM-5 criteria, apply therapeutic communication, verify psychopharmacology and ECT care, and enforce safety precautions across all five mood disorder cases.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+            <div class="bg-white/10 backdrop-blur-sm rounded-xl p-3.5 border border-white/15">
+              <div class="text-xs uppercase tracking-wider text-teal-200 font-bold">Case Load</div>
+              <div class="text-lg font-extrabold text-white mt-0.5">5 Evolving Patients</div>
+              <div class="text-xs text-slate-300">MDD, Bipolar I, TRD/ECT, Postpartum, Bipolar II</div>
+            </div>
+            <div class="bg-white/10 backdrop-blur-sm rounded-xl p-3.5 border border-white/15">
+              <div class="text-xs uppercase tracking-wider text-teal-200 font-bold">Clinical Decisions</div>
+              <div class="text-lg font-extrabold text-white mt-0.5">25 Clinical Challenges</div>
+              <div class="text-xs text-slate-300">2 pts per question · 10 pts per case</div>
+            </div>
+            <div class="bg-white/10 backdrop-blur-sm rounded-xl p-3.5 border border-white/15">
+              <div class="text-xs uppercase tracking-wider text-teal-200 font-bold">Total Shift Score</div>
+              <div class="text-lg font-extrabold text-white mt-0.5">50 Points Max</div>
+              <div class="text-xs text-slate-300">Score shown after completing Case 5</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200/90 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-slate-100 pb-4">
+          <div>
+            <h3 class="text-xl font-bold text-slate-900">Register for duty</h3>
+            <p class="text-sm text-slate-600 mt-0.5">
+              25 challenges · 50 pts (2 pts per question) · No timer. Availability is controlled by your instructor.
+            </p>
+          </div>
+          <span class="inline-flex items-center px-3 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">
+            NCM 117 · Lesson 7: Mood Disorders
+          </span>
+        </div>
+
+        <div class="bg-amber-50/90 border border-amber-200 rounded-xl p-4 flex items-start gap-3">
+          <svg class="w-5 h-5 text-amber-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+          </svg>
+          <div class="text-xs sm:text-sm text-amber-900 leading-relaxed">
+            <strong>Content Advisory:</strong> Fictional mood disorder, acute mania, and suicidal ideation scenarios. No personal disclosure is required. Philippine Crisis Hotlines (<strong>NCMH 1553</strong> / <strong>Hopeline 2919</strong>) are included in the Clinical Reference at all times.
+          </div>
+        </div>
+
+        <form id="registration-form" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="student-name" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+              Student Nurse Full Name <span class="text-rose-600">*</span>
+            </label>
+            <input
+              type="text"
+              id="student-name"
+              required
+              placeholder="e.g., Maria Clara D. Santos, SN"
+              class="w-full px-4 py-3.5 rounded-xl border border-slate-300 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#1a5c6b] focus:border-transparent transition"
+            />
+          </div>
+          <div>
+            <label for="student-id" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+              Student ID / Section Number <span class="text-rose-600">*</span>
+            </label>
+            <input
+              type="text"
+              id="student-id"
+              required
+              placeholder="e.g., 2023-04189 / BSN 3-A"
+              class="w-full px-4 py-3.5 rounded-xl border border-slate-300 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#1a5c6b] focus:border-transparent transition"
+            />
+          </div>
+          <div id="reg-error" class="hidden sm:col-span-2 text-xs font-semibold text-rose-600 bg-rose-50 border border-rose-200 px-3.5 py-2.5 rounded-xl">
+            Please enter both your Full Name and Student ID / Number to log onto the psychiatric unit workstation.
+          </div>
+          <div class="sm:col-span-2 pt-2 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-xs text-slate-500">
+              Your shift log and competency summary will record this identification for NDTC NCM 117 submission.
+            </p>
+            <button
+              type="submit"
+              class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-[#1a5c6b] hover:bg-[#144854] active:scale-[0.99] text-white font-bold text-sm tracking-wide shadow-md transition flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <span>START SHIFT</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </button>
+          </div>
+        </form>
+
+        <!-- Collapsible Instructor Google Sheets Sync Panel -->
+        <div class="border-t border-slate-200 pt-4">
+          <button
+            type="button"
+            onclick="toggleBriefingSheetsPanel()"
+            aria-expanded="false"
+            aria-controls="briefing-sheets-panel"
+            class="w-full flex items-center justify-between text-left px-4 py-3.5 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200/90 transition cursor-pointer"
+          >
+            <div class="flex items-center gap-2.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#1a5c6b]"></span>
+              <div>
+                <div class="text-xs font-extrabold uppercase tracking-wider text-slate-800">
+                  Instructor Google Sheets Sync
+                </div>
+                <div id="briefing-sheets-summary" class="text-[11px] text-slate-500">
+                  No Google Sheets URL configured · Scores save locally on this browser
+                </div>
+              </div>
+            </div>
+            <span id="briefing-sheets-chevron" class="text-xs font-bold text-[#1a5c6b]">EXPAND +</span>
+          </button>
+
+          <div id="briefing-sheets-panel" class="hidden mt-3 p-4 rounded-xl bg-slate-50/80 border border-slate-200 space-y-3">
+            <div class="flex flex-col sm:flex-row gap-2.5">
+              <input
+                type="url"
+                id="briefing-sheets-url-input"
+                placeholder="https://script.google.com/macros/s/AKfycb.../exec"
+                class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 text-xs font-mono-code focus:outline-none focus:ring-2 focus:ring-[#1a5c6b]"
+              />
+              <button
+                type="button"
+                onclick="saveSheetsUrlFromBriefing()"
+                class="px-4 py-2.5 rounded-xl bg-[#1a5c6b] hover:bg-[#144854] text-white text-xs font-bold transition cursor-pointer shrink-0"
+              >
+                SAVE URL
+              </button>
+              <button
+                type="button"
+                onclick="clearSheetsUrl()"
+                class="px-3.5 py-2.5 rounded-xl bg-white hover:bg-rose-50 text-rose-700 border border-slate-300 hover:border-rose-200 text-xs font-bold transition cursor-pointer shrink-0"
+              >
+                CLEAR / RESET URL
+              </button>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-600">
+              <span id="briefing-sheets-status-msg">Persists in this browser's localStorage across sessions.</span>
+              <button
+                type="button"
+                onclick="openSheetsSetupModal()"
+                class="font-bold text-[#1a5c6b] hover:underline cursor-pointer"
+              >
+                Open Full Setup &amp; Copy Apps Script Code →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SCREEN 2: THREE-COLUMN CLINICAL SIMULATION WORKSTATION
+    ====================================================================== -->
+    <section id="screen-workstation" class="hidden animate-fade-in">
+      <div class="bg-white rounded-2xl p-3.5 mb-4 border border-slate-200/90 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2 flex-wrap" id="case-progress-pills"></div>
+        <div class="text-xs text-slate-600 font-medium flex items-center gap-2">
+          <span>Nurse on Duty:</span>
+          <span id="workstation-nurse-badge" class="font-bold text-[#0f2732] bg-slate-100 px-2.5 py-1 rounded-lg"></span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+        <!-- COLUMN 1 (LEFT - 3 cols): CASE FILES & PATIENT RECORDS -->
+        <div class="lg:col-span-3 space-y-4">
+          <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden">
+            <div class="bg-[#0f2732] px-4 py-2.5 flex items-center justify-between">
+              <span class="text-[11px] font-bold tracking-wider uppercase text-teal-200">
+                CASE FILES &amp; PATIENT RECORDS
+              </span>
+              <span id="ehr-record-id" class="text-[11px] font-mono-code text-slate-300">MRN-001</span>
+            </div>
+
+            <div class="p-4 border-b border-slate-100">
+              <div class="flex items-center gap-3.5">
+                <div id="patient-avatar-box" class="w-16 h-16 rounded-2xl bg-slate-100 border border-slate-200 flex items-center justify-center shrink-0 overflow-hidden"></div>
+                <div class="min-w-0">
+                  <div class="inline-block px-2 py-0.5 rounded bg-teal-50 text-[#1a5c6b] text-[10px] font-bold uppercase tracking-wider mb-1">
+                    Active Chart
+                  </div>
+                  <h2 id="patient-name" class="text-base font-extrabold text-slate-900 truncate">Patient Name</h2>
+                  <p id="patient-demographics" class="text-xs text-slate-600 font-medium">Age · Sex</p>
+                  <p id="patient-admitted" class="text-[11px] text-slate-500 mt-0.5">Admitted: --</p>
+                </div>
+              </div>
+              <div class="mt-3 p-2.5 rounded-xl bg-slate-50 border border-slate-200/70">
+                <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Admitting Diagnosis / Focus</div>
+                <div id="patient-diagnosis" class="text-xs font-bold text-[#0f2732] mt-0.5">--</div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 border-b border-slate-200 bg-slate-50/70 text-[11px] font-bold">
+              <button type="button" data-ehr-tab="complaint" class="ehr-tab-btn py-3 px-2 text-center border-b-2 border-[#1a5c6b] text-[#1a5c6b] bg-white transition cursor-pointer">
+                CHIEF COMPLAINT
+              </button>
+              <button type="button" data-ehr-tab="vitals" class="ehr-tab-btn py-3 px-2 text-center border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition cursor-pointer">
+                VITALS
+              </button>
+              <button type="button" data-ehr-tab="triage" class="ehr-tab-btn py-3 px-2 text-center border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition cursor-pointer">
+                TRIAGE NOTES
+              </button>
+              <button type="button" data-ehr-tab="history" class="ehr-tab-btn py-3 px-2 text-center border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition cursor-pointer">
+                PATIENT HISTORY
+              </button>
+            </div>
+
+            <div id="ehr-tab-content" class="p-4 text-xs text-slate-700 leading-relaxed min-h-[140px]"></div>
+
+            <div class="border-t border-slate-200 p-4 bg-slate-50/60">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-700">
+                  Evolving Clinical Narrative
+                </span>
+                <span class="text-[10px] font-mono-code text-teal-700 bg-teal-50 px-2 py-0.5 rounded border border-teal-200">
+                  LIVE LOG
+                </span>
+              </div>
+              <div id="clinical-narrative-log" class="max-h-56 overflow-y-auto space-y-2.5 pr-1 text-xs text-slate-700"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- COLUMN 2 (CENTER - 5 cols): CLINICAL EXAMINATION & EVOLVING SCENARIO -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden">
+            <div class="bg-[#0f2732] px-4 py-2.5 flex items-center justify-between gap-2">
+              <span class="text-[11px] font-bold tracking-wider uppercase text-teal-200">
+                CLINICAL EXAMINATION &amp; EVOLVING SCENARIO
+              </span>
+              <span id="stage-badge" class="px-2.5 py-0.5 rounded-full bg-[#1a5c6b] text-white text-[11px] font-bold font-mono-code">
+                STAGE 1 OF 5
+              </span>
+            </div>
+
+            <div class="p-4 sm:p-5 space-y-4">
+              <div>
+                <div id="stage-status-label" class="text-xs font-extrabold uppercase tracking-wider text-[#1a5c6b]">
+                  STAGE 1 OF 5
+                </div>
+                <h3 id="stage-headline" class="text-base sm:text-lg font-extrabold text-slate-900 mt-0.5">
+                  --
+                </h3>
+              </div>
+
+              <div id="scene-illustration" class="w-full rounded-2xl border border-slate-200 bg-slate-50 overflow-hidden shadow-inner"></div>
+
+              <div class="rounded-xl bg-slate-50 border border-slate-200/90 p-3.5 space-y-1.5">
+                <div class="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-600">
+                  <svg class="w-4 h-4 text-[#1a5c6b]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                  </svg>
+                  <span>Clinical &amp; Mental Status Observations</span>
+                </div>
+                <p id="stage-observation" class="text-xs sm:text-sm text-slate-800 leading-relaxed">--</p>
+              </div>
+
+              <div class="rounded-xl bg-teal-50/70 border border-teal-200/80 p-3.5 space-y-2.5">
+                <div class="text-[11px] font-bold uppercase tracking-wider text-[#1a5c6b]">
+                  Therapeutic Communication &amp; Patient Interaction
+                </div>
+                <div class="flex items-start gap-2.5">
+                  <span class="px-2 py-0.5 rounded bg-[#0f2732] text-white text-[10px] font-bold shrink-0 mt-0.5">NURSE</span>
+                  <p id="dialogue-nurse" class="text-xs text-slate-700 italic leading-relaxed">--</p>
+                </div>
+                <div class="flex items-start gap-2.5">
+                  <span class="px-2 py-0.5 rounded bg-[#1a5c6b] text-white text-[10px] font-bold shrink-0 mt-0.5">PATIENT</span>
+                  <p id="dialogue-patient" class="text-xs sm:text-sm font-medium text-slate-900 leading-relaxed">--</p>
+                </div>
+              </div>
+
+              <div class="pt-1 space-y-3">
+                <h4 id="challenge-question" class="text-sm sm:text-[15px] font-bold text-slate-900 leading-snug">
+                  --
+                </h4>
+                <div id="challenge-options" class="space-y-2.5" role="radiogroup" aria-label="Clinical Decision Options"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- COLUMN 3 (RIGHT - 4 cols): CLINICAL ACTIONS & DECISION LOG -->
+        <div class="lg:col-span-4 space-y-4">
+          <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden">
+            <div class="bg-[#0f2732] px-4 py-2.5 flex items-center justify-between">
+              <span class="text-[11px] font-bold tracking-wider uppercase text-teal-200">
+                CLINICAL ACTIONS &amp; DECISION LOG
+              </span>
+              <span class="text-[11px] text-slate-300 font-medium">NCM 117 Tools</span>
+            </div>
+
+            <div class="p-4 space-y-4">
+              <div>
+                <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">
+                  Diagnostic &amp; Reference Orders
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <button type="button" onclick="openRefModal('labs')" class="p-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-teal-50 hover:border-[#1a5c6b] text-left transition group cursor-pointer">
+                    <div class="flex items-center gap-2">
+                      <span class="w-7 h-7 rounded-lg bg-[#1a5c6b]/10 text-[#1a5c6b] flex items-center justify-center shrink-0 group-hover:bg-[#1a5c6b] group-hover:text-white transition">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+                        </svg>
+                      </span>
+                      <span class="text-[11px] font-extrabold text-slate-800 leading-tight">ORDER LABS / LEVELS</span>
+                    </div>
+                  </button>
+
+                  <button type="button" onclick="openRefModal('scales')" class="p-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-teal-50 hover:border-[#1a5c6b] text-left transition group cursor-pointer">
+                    <div class="flex items-center gap-2">
+                      <span class="w-7 h-7 rounded-lg bg-[#1a5c6b]/10 text-[#1a5c6b] flex items-center justify-center shrink-0 group-hover:bg-[#1a5c6b] group-hover:text-white transition">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+                        </svg>
+                      </span>
+                      <span class="text-[11px] font-extrabold text-slate-800 leading-tight">RATING SCALES</span>
+                    </div>
+                  </button>
+
+                  <button type="button" onclick="openRefModal('pharma')" class="p-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-teal-50 hover:border-[#1a5c6b] text-left transition group cursor-pointer">
+                    <div class="flex items-center gap-2">
+                      <span class="w-7 h-7 rounded-lg bg-[#1a5c6b]/10 text-[#1a5c6b] flex items-center justify-center shrink-0 group-hover:bg-[#1a5c6b] group-hover:text-white transition">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                        </svg>
+                      </span>
+                      <span class="text-[11px] font-extrabold text-slate-800 leading-tight">PHARMA &amp; DIET</span>
+                    </div>
+                  </button>
+
+                  <button type="button" onclick="openRefModal('safety')" class="p-3 rounded-xl border border-rose-200 bg-rose-50/70 hover:bg-rose-100 hover:border-rose-400 text-left transition group cursor-pointer">
+                    <div class="flex items-center gap-2">
+                      <span class="w-7 h-7 rounded-lg bg-rose-600/15 text-rose-700 flex items-center justify-center shrink-0 group-hover:bg-rose-600 group-hover:text-white transition">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                        </svg>
+                      </span>
+                      <span class="text-[11px] font-extrabold text-rose-900 leading-tight">SAFETY &amp; CRISIS</span>
+                    </div>
+                  </button>
+                </div>
+              </div>
+
+              <div class="border-t border-slate-200 pt-3.5">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-slate-700">
+                    Case Decision Log
+                  </span>
+                  <span id="case-stage-counter" class="text-[11px] font-mono-code font-bold text-[#1a5c6b]">
+                    Recorded: 0 / 5
+                  </span>
+                </div>
+                <div id="decision-log-list" class="space-y-2 max-h-64 overflow-y-auto pr-1"></div>
+              </div>
+
+              <div id="selection-warning" class="hidden text-xs font-semibold text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2">
+                Select one of the 4 clinical options in the center panel before submitting your decision.
+              </div>
+
+              <div class="pt-1">
+                <button
+                  type="button"
+                  id="btn-submit-decision"
+                  onclick="submitClinicalDecision()"
+                  class="w-full py-3.5 px-4 rounded-xl bg-[#1a5c6b] hover:bg-[#144854] active:scale-[0.99] text-white font-extrabold text-xs sm:text-sm tracking-wide shadow-md transition flex items-center justify-center gap-2 cursor-pointer"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>SUBMIT DECISION</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SCREEN 3: FINAL SHIFT EVALUATION SUMMARY
+    ====================================================================== -->
+    <section id="screen-certificate" class="hidden max-w-4xl mx-auto my-4 space-y-6 animate-fade-in">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-lg overflow-hidden print-shadow-none">
+        <div class="bg-[#0f2732] text-white p-6 sm:p-8 border-b-4 border-[#1a5c6b]">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div>
+              <div class="text-xs font-bold tracking-[0.16em] text-teal-300 uppercase">
+                NOTRE DAME OF TACURONG COLLEGE · COLLEGE OF NURSING
+              </div>
+              <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">
+                NCM 117 Clinical Simulation Shift Summary
+              </h2>
+              <p class="text-sm text-slate-300 mt-1">
+                Psychiatric &amp; Mental Health Nursing · Lesson 7: Mood Disorders Competency Evaluation
+              </p>
+            </div>
+            <div class="bg-[#1a5c6b] px-4 py-3 rounded-xl border border-teal-400/30 text-right shrink-0">
+              <div class="text-[10px] uppercase tracking-wider text-teal-200 font-bold">Total Shift Score</div>
+              <div id="cert-total-xp" class="text-2xl font-extrabold font-mono-code text-white">0 / 50 pts</div>
+              <div id="cert-accuracy" class="text-xs text-teal-100 font-semibold mt-0.5">Clinical Accuracy: 0% (0/25)</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-6 sm:p-8 space-y-6">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 bg-slate-50 rounded-xl p-4 border border-slate-200">
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Student Nurse</div>
+              <div id="cert-student-name" class="text-base font-extrabold text-slate-900 mt-0.5">--</div>
+            </div>
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Student ID / Section</div>
+              <div id="cert-student-id" class="text-base font-bold font-mono-code text-slate-800 mt-0.5">--</div>
+            </div>
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Shift Date &amp; Status</div>
+              <div id="cert-date" class="text-sm font-bold text-emerald-700 mt-0.5">COMPLETED · VERIFIED</div>
+            </div>
+          </div>
+
+          <div id="sheets-sync-banner" class="p-4 rounded-xl border border-slate-200 bg-slate-50 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div class="flex items-start gap-2.5">
+              <span id="sheets-sync-dot" class="w-2.5 h-2.5 rounded-full bg-slate-400 mt-1.5 shrink-0"></span>
+              <div>
+                <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Google Sheets Sync Status</div>
+                <div id="sheets-sync-status-text" class="text-xs sm:text-sm font-extrabold text-slate-800">
+                  No Google Sheets URL configured
+                </div>
+                <div id="sheets-sync-detail-text" class="text-xs text-slate-600 mt-0.5">
+                  Completed attempt is saved locally in this browser.
+                </div>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 shrink-0 no-print">
+              <button
+                type="button"
+                id="btn-retry-sheets"
+                onclick="retrySendToGoogleSheets()"
+                class="px-4 py-2.5 rounded-xl bg-[#1a5c6b] hover:bg-[#144854] text-white text-xs font-bold transition cursor-pointer"
+              >
+                RETRY SEND TO GOOGLE SHEETS
+              </button>
+              <button
+                type="button"
+                onclick="openSheetsSetupModal()"
+                class="px-3.5 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 text-xs font-bold transition cursor-pointer"
+              >
+                SHEETS SETUP
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-800 mb-3">
+              Case-by-Case Score Breakdown (10 pts per case · 50 pts total)
+            </h3>
+            <div id="cert-domain-breakdown" class="space-y-3"></div>
+          </div>
+
+          <div class="pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 no-print">
+            <button
+              type="button"
+              onclick="window.print()"
+              class="px-6 py-3 rounded-xl bg-[#1a5c6b] hover:bg-[#144854] text-white font-bold text-sm shadow transition flex items-center gap-2 cursor-pointer"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+              </svg>
+              <span>PRINT / SAVE PDF SUMMARY</span>
+            </button>
+
+            <button
+              type="button"
+              onclick="downloadShiftReport()"
+              class="px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 font-bold text-sm transition flex items-center gap-2 cursor-pointer"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+              </svg>
+              <span>DOWNLOAD TXT LOG</span>
+            </button>
+
+            <button
+              type="button"
+              id="btn-restart-shift"
+              onclick="promptInstructorReset()"
+              class="px-5 py-3 rounded-xl bg-white hover:bg-rose-50 text-rose-700 border border-rose-200 font-bold text-sm transition cursor-pointer"
+            >
+              INSTRUCTOR RESET
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SCREEN 4: SINGLE-ATTEMPT LOCKED SCREEN (PREVENT RETAKES ON DEVICE)
+    ====================================================================== -->
+    <section id="screen-locked" class="hidden max-w-2xl mx-auto my-8 animate-fade-in">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-lg overflow-hidden">
+        <div class="bg-[#0f2732] text-white p-6 border-b-4 border-amber-500">
+          <div class="text-xs font-bold tracking-[0.14em] text-amber-300 uppercase">
+            NDTC · NCM 117 / SINGLE-ATTEMPT POLICY ENFORCED
+          </div>
+          <h2 class="text-xl sm:text-2xl font-extrabold mt-1">
+            Simulation Attempt Already Completed on This Device
+          </h2>
+        </div>
+        <div class="p-6 space-y-4 text-sm text-slate-700">
+          <p>
+            Each student is permitted <strong>one (1) official attempt</strong>. A completed shift record is already locked on this browser:
+          </p>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1 text-xs sm:text-sm">
+            <div><span class="font-bold text-slate-600">Student Name:</span> <span id="locked-student-name" class="font-extrabold text-slate-900">--</span></div>
+            <div><span class="font-bold text-slate-600">Student ID / Section:</span> <span id="locked-student-id" class="font-mono-code font-bold text-slate-800">--</span></div>
+            <div><span class="font-bold text-slate-600">Recorded Score:</span> <span id="locked-score" class="font-mono-code font-extrabold text-[#1a5c6b]">--</span></div>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+            <button
+              type="button"
+              onclick="viewLockedSummary()"
+              class="px-5 py-3 rounded-xl bg-[#1a5c6b] hover:bg-[#144854] text-white font-bold text-xs sm:text-sm transition cursor-pointer"
+            >
+              VIEW SHIFT SUMMARY
+            </button>
+            <button
+              type="button"
+              onclick="promptInstructorReset()"
+              class="px-4 py-3 rounded-xl bg-slate-100 hover:bg-rose-50 text-rose-700 border border-slate-300 font-bold text-xs sm:text-sm transition cursor-pointer"
+            >
+              INSTRUCTOR UNLOCK / RESET
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL 1: CLINICAL REFERENCE & DIAGNOSTIC ORDERS MODAL -->
+  <div id="ref-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[88vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden animate-fade-in">
+      <div class="bg-[#0f2732] text-white px-5 py-3.5 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-teal-400"></span>
+          <h3 id="ref-modal-title" class="text-sm font-extrabold tracking-wide uppercase">Clinical Reference</h3>
+        </div>
+        <button type="button" onclick="closeModal('ref-modal')" class="text-slate-300 hover:text-white p-1 rounded-lg cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="grid grid-cols-4 bg-slate-100 border-b border-slate-200 text-[11px] font-bold">
+        <button type="button" onclick="openRefModal('labs')" data-ref-tab="labs" class="ref-modal-tab py-2.5 px-2 text-center border-b-2 transition cursor-pointer">LABS / LEVELS</button>
+        <button type="button" onclick="openRefModal('scales')" data-ref-tab="scales" class="ref-modal-tab py-2.5 px-2 text-center border-b-2 transition cursor-pointer">RATING SCALES</button>
+        <button type="button" onclick="openRefModal('pharma')" data-ref-tab="pharma" class="ref-modal-tab py-2.5 px-2 text-center border-b-2 transition cursor-pointer">PHARMA &amp; DIET</button>
+        <button type="button" onclick="openRefModal('safety')" data-ref-tab="safety" class="ref-modal-tab py-2.5 px-2 text-center border-b-2 transition cursor-pointer">SAFETY &amp; CRISIS</button>
+      </div>
+      <div id="ref-modal-body" class="p-5 overflow-y-auto text-xs sm:text-sm text-slate-700 space-y-4"></div>
+      <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex justify-end">
+        <button type="button" onclick="closeModal('ref-modal')" class="px-5 py-2.5 rounded-xl bg-[#1a5c6b] hover:bg-[#144854] text-white text-xs font-bold cursor-pointer">
+          RETURN TO PATIENT CHART
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: INSTRUCTOR RESET PIN MODAL -->
+  <div id="reset-pin-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden animate-fade-in">
+      <div class="bg-[#0f2732] text-white px-5 py-3.5 flex items-center justify-between">
+        <h3 class="text-sm font-extrabold tracking-wide uppercase">INSTRUCTOR UNLOCK REQUIRED</h3>
+        <button type="button" onclick="closeModal('reset-pin-modal')" class="text-slate-300 hover:text-white p-1 rounded-lg cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="p-5 space-y-3 text-xs sm:text-sm text-slate-700">
+        <p>Enter the <strong>Instructor PIN</strong> to clear the single-attempt lock on this device for another student.</p>
+        <input
+          type="password"
+          id="instructor-pin-input"
+          placeholder="Enter Instructor PIN"
+          class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-slate-900 text-sm font-mono-code focus:outline-none focus:ring-2 focus:ring-[#1a5c6b]"
+        />
+        <div id="reset-pin-error" class="hidden text-xs font-semibold text-rose-600 bg-rose-50 border border-rose-200 px-3 py-2 rounded-xl">
+          Incorrect Instructor PIN.
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('reset-pin-modal')" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold cursor-pointer">CANCEL</button>
+          <button type="button" onclick="confirmInstructorReset()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold cursor-pointer">UNLOCK &amp; RESET</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: INSTRUCTOR GOOGLE SHEETS SETUP & APPS SCRIPT HELPER MODAL -->
+  <div id="sheets-setup-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden animate-fade-in">
+      <div class="bg-[#0f2732] text-white px-5 py-3.5 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-teal-400"></span>
+          <h3 class="text-sm font-extrabold tracking-wide uppercase">INSTRUCTOR GOOGLE SHEETS SYNC SETUP</h3>
+        </div>
+        <button type="button" onclick="closeModal('sheets-setup-modal')" class="text-slate-300 hover:text-white p-1 rounded-lg cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-5 overflow-y-auto text-xs sm:text-sm text-slate-700 space-y-4">
+        <div class="p-3.5 rounded-xl bg-teal-50 border border-teal-200 text-xs text-[#0f2732] leading-relaxed">
+          Create a new Google Sheet, open <strong>Extensions &rarr; Apps Script</strong>, paste the <code>doPost(e)</code> script below, deploy it as a <strong>Web App</strong> with access set to <strong>Anyone</strong>, and paste the generated <code>/exec</code> URL below.
+        </div>
+
+        <div class="space-y-2">
+          <label for="modal-sheets-url-input" class="block text-xs font-bold uppercase tracking-wider text-slate-700">
+            Google Apps Script Web App URL
+          </label>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input
+              type="url"
+              id="modal-sheets-url-input"
+              placeholder="https://script.google.com/macros/s/AKfycb.../exec"
+              class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-slate-900 text-xs font-mono-code focus:outline-none focus:ring-2 focus:ring-[#1a5c6b]"
+            />
+            <button
+              type="button"
+              onclick="saveSheetsUrlFromModal()"
+              class="px-4 py-2.5 rounded-xl bg-[#1a5c6b] hover:bg-[#144854] text-white text-xs font-bold transition cursor-pointer shrink-0"
+            >
+              SAVE URL
+            </button>
+            <button
+              type="button"
+              onclick="clearSheetsUrl()"
+              class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-rose-50 text-rose-700 border border-slate-300 hover:border-rose-200 text-xs font-bold transition cursor-pointer shrink-0"
+            >
+              CLEAR / RESET URL
+            </button>
+          </div>
+          <div id="modal-sheets-feedback" class="hidden text-xs font-semibold px-3 py-2 rounded-xl"></div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-700">
+              Google Apps Script Code (<code>doPost(e)</code>)
+            </span>
+            <button
+              type="button"
+              onclick="copyAppsScriptCode()"
+              class="px-3 py-1.5 rounded-lg bg-[#0f2732] hover:bg-[#1a5c6b] text-white text-xs font-bold transition cursor-pointer"
+            >
+              <span id="btn-copy-script-label">COPY APPS SCRIPT CODE</span>
+            </button>
+          </div>
+          <pre id="apps-script-code-block" class="p-3.5 rounded-xl bg-slate-900 text-teal-100 font-mono-code text-[11px] leading-relaxed overflow-x-auto border border-slate-800">function doPost(e) {
+  try {
+    var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("NCM117_Scores")
+      || SpreadsheetApp.getActiveSpreadsheet().insertSheet("NCM117_Scores");
+
+    if (sheet.getLastRow() === 0) {
+      sheet.appendRow([
+        "Timestamp",
+        "Full Name",
+        "Student ID",
+        "Total Score",
+        "Max Score",
+        "Percentage",
+        "Completed Challenges",
+        "Total Challenges",
+        "Case 1 Score",
+        "Case 2 Score",
+        "Case 3 Score",
+        "Case 4 Score",
+        "Case 5 Score",
+        "Decision Log JSON"
+      ]);
+    }
+
+    var data = JSON.parse(e.postData.contents);
+    var cases = Array.isArray(data.case_scores) ? data.case_scores : [0, 0, 0, 0, 0];
+
+    sheet.appendRow([
+      data.timestamp || new Date().toISOString(),
+      data.full_name || "",
+      data.student_id || "",
+      data.total_xp || 0,
+      data.max_xp || 50,
+      data.percentage || 0,
+      data.completed_challenges || 0,
+      data.total_challenges || 25,
+      cases[0] || 0,
+      cases[1] || 0,
+      cases[2] || 0,
+      cases[3] || 0,
+      cases[4] || 0,
+      JSON.stringify(data.decision_log || [])
+    ]);
+
+    return ContentService
+      .createTextOutput(JSON.stringify({ status: "ok" }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService
+      .createTextOutput(JSON.stringify({ status: "error", message: err.message }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}</pre>
+        </div>
+      </div>
+
+      <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex justify-end">
+        <button type="button" onclick="closeModal('sheets-setup-modal')" class="px-5 py-2.5 rounded-xl bg-[#1a5c6b] hover:bg-[#144854] text-white text-xs font-bold cursor-pointer">
+          DONE
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       JAVASCRIPT: NCM 117 MOOD DISORDERS CASE DATA & SIMULATION ENGINE
+  ====================================================================== -->
+  <script>
+    const REFERENCE_GUIDES = {
+      scales: {
+        title: "CLINICAL RATING SCALES & MOOD ASSESSMENT TOOLS",
+        html: `
+          <div class="space-y-3">
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="font-bold text-slate-900">PHQ-9 &amp; Beck Depression Inventory (BDI)</div>
+              <p class="text-xs text-slate-700 mt-1">Screens depressive symptom frequency and severity over the past 2 weeks; Item 9 flags self-harm or suicidal thoughts requiring immediate risk evaluation.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="font-bold text-slate-900">Young Mania Rating Scale (YMRS)</div>
+              <p class="text-xs text-slate-700 mt-1">Clinician-rated scale evaluating elevated/irritable mood, increased motor activity/energy, decreased sleep need, speech rate/amount, and insight during manic or hypomanic states.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="font-bold text-slate-900">Edinburgh Postnatal Depression Scale (EPDS)</div>
+              <p class="text-xs text-slate-700 mt-1">Perinatal mood screen evaluating sadness, tearfulness, anxiety, sleep disruption, and self-harm ideation; elevated scores or any positive self-harm item require prompt evaluation.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="font-bold text-slate-900">C-SSRS (Columbia-Suicide Severity Rating Scale)</div>
+              <p class="text-xs text-slate-700 mt-1">Assesses wish to be dead, active suicidal ideation, intent, plan, and suicidal behavior to determine environmental precautions and observation level.</p>
+            </div>
+          </div>
+        `
+      },
+      pharma: {
+        title: "PSYCHOPHARMACOLOGY, DIETARY PRECAUTIONS & ECT CARE",
+        html: `
+          <div class="space-y-3">
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="font-bold text-slate-900">Lithium Carbonate</div>
+              <p class="text-xs text-slate-700 mt-1">Therapeutic range: <code>0.5–1.5 mEq/L</code>; toxicity &gt; <code>1.5 mEq/L</code>. Maintain consistent hydration and normal sodium intake; avoid NSAIDs, thiazides, and dehydration; monitor serum Na+ and creatinine.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="font-bold text-slate-900">SSRIs, TCAs &amp; MAOIs</div>
+              <p class="text-xs text-slate-700 mt-1">Antidepressants have a therapeutic lag. SSRIs require monitoring for activation and serotonin syndrome. TCAs require orthostatic BP, cardiac/anticholinergic checks, and gradual tapering. MAOIs require avoiding tyramine-rich foods (aged cheeses, cured/fermented meats, tap/draft beer, fermented soy) and observing washout intervals before switching serotonergic agents.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="font-bold text-slate-900">Valproic Acid &amp; Carbamazepine</div>
+              <p class="text-xs text-slate-700 mt-1">Valproic acid (<code>50–120 µg/mL</code>): monitor LFTs, platelets, and ammonia. Carbamazepine (<code>4–12 µg/mL</code>): monitor WBC and skin rash/fever/sore throat.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="font-bold text-slate-900">Electroconvulsive Therapy (ECT) Nursing Care</div>
+              <p class="text-xs text-slate-700 mt-1">Pre-ECT: NPO after midnight, remove nail polish/jewelry, void prior, verify consent and pre-ECT orders. Post-ECT: monitor airway/oxygenation/vitals, check gag reflex before oral intake, and reorient calmly.</p>
+            </div>
+          </div>
+        `
+      },
+      safety: {
+        title: "SUICIDE PRECAUTIONS & PHILIPPINE CRISIS HOTLINES",
+        html: `
+          <div class="space-y-3">
+            <div class="p-3.5 rounded-xl bg-rose-50 border border-rose-200">
+              <div class="font-bold text-rose-900">Inpatient Suicide &amp; Milieu Safety</div>
+              <p class="text-xs text-rose-900 mt-1">Remove sharps, cords, belts, glass, and potential self-harm items; maintain ordered line-of-sight or continuous observation; witness/verify oral medication ingestion.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="font-bold text-slate-900">Philippine Crisis Support Hotlines</div>
+              <p class="text-xs text-slate-700 mt-1"><strong>NCMH Crisis Hotline:</strong> 1553 or 0917-899-8727 / 0966-351-4518.<br/><strong>Hopeline Philippines:</strong> 0917-558-4673 / 0918-873-4673 / 2919.</p>
+            </div>
+          </div>
+        `
+      }
+    };
+
+    const CLINICAL_CASES = [
+      // CASE 1: CLARISSA MENDOZA
+      {
+        number: 1,
+        mrn: "MRN-117-01",
+        name: "Clarissa Mendoza",
+        age: 26,
+        sex: "Female",
+        admitted: "07:30 AM · Acute Psychiatric Admission",
+        diagnosis: "Major Depressive Disorder, Recurrent, Severe with Suicidal Ideation",
+        domainTitle: "Symptoms, DSM-5 MDD, Therapeutic Communication, Pharmacology & Safety",
+        avatarBg: "#e0f2fe",
+        avatarAccent: "#0f4c5c",
+        sceneSvg: `
+          <svg viewBox="0 0 600 180" class="w-full h-40 block" role="img" aria-label="Inpatient psychiatric assessment room scene">
+            <rect width="600" height="180" fill="#e6eff2"/>
+            <rect x="0" y="135" width="600" height="45" fill="#cbd5e1"/>
+            <rect x="42" y="28" width="130" height="72" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+            <line x1="60" y1="48" x2="152" y2="48" stroke="#1a5c6b" stroke-width="3" stroke-linecap="round"/>
+            <line x1="60" y1="64" x2="132" y2="64" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="60" y1="78" x2="142" y2="78" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round"/>
+            <rect x="215" y="102" width="120" height="36" rx="6" fill="#0f2732"/>
+            <rect x="225" y="92" width="100" height="12" rx="4" fill="#1a5c6b"/>
+            <circle cx="275" cy="64" r="14" fill="#1a5c6b"/>
+            <path d="M254 92 C254 78, 296 78, 296 92 Z" fill="#1a5c6b"/>
+            <rect x="385" y="98" width="130" height="40" rx="8" fill="#334155"/>
+            <circle cx="445" cy="68" r="13" fill="#475569"/>
+            <path d="M422 98 C422 82, 468 82, 468 98 Z" fill="#475569"/>
+          </svg>
+        `,
+        ehr: {
+          complaint: "26-year-old female admitted after persistent depressed mood, early waking at 03:00 AM, weight loss, psychomotor retardation, anergia, and anhedonia for 5 weeks, with thoughts of ending her life.",
+          vitals: { bp: "108/68 mmHg", hr: "66 bpm", temp: "36.6 °C", spo2: "99%", rr: "14/min" },
+          triage: "Slumped posture, slow speech with long pauses, poor appetite (3.5 kg loss over 1 month), early morning insomnia. Denies hallucinations; expresses hopelessness and worthlessness.",
+          history: "Two prior depressive episodes treated with outpatient counseling and SSRI therapy; non-adherent over the past 3 months. No history of mania or hypomania. NKDA.",
+          labsHtml: `
+            <div class="space-y-2.5">
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="font-bold text-slate-900">TSH &amp; Free T4</div>
+                <p class="text-xs text-slate-700 mt-0.5">TSH 2.1 mIU/L, Free T4 1.2 ng/dL (Within normal limits).</p>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="font-bold text-slate-900">CBC &amp; Metabolic Panel</div>
+                <p class="text-xs text-slate-700 mt-0.5">Hgb 12.6 g/dL, WBC 6.4 ×10³/µL, Na+ 139 mEq/L, Creatinine 0.8 mg/dL.</p>
+              </div>
+            </div>
+          `
+        },
+        stages: [
+          {
+            statusLabel: "STAGE 1 OF 5 · SYMPTOMS",
+            headline: "Identifying Depressive Symptoms & Psychomotor Signs",
+            observation: "Clarissa sits slumped with shoulders rounded, gaze fixed on the floor, speaking slowly with long pauses, reporting poor appetite, early waking at 03:00 AM, and loss of interest in activities she once enjoyed.",
+            nurseDialogue: "“Clarissa, I'm Nurse Rivera. I see how exhausting these past few weeks have been for you. I'd like to sit with you for a little while.”",
+            patientDialogue: "“Nothing brings me joy anymore, I wake up at three in the morning exhausted, and even moving feels heavy.”",
+            question: "Which cluster of symptoms best reflects Clarissa's current presentation?",
+            options: [
+              "Depressed mood, anhedonia, early morning insomnia, appetite/weight loss, fatigue, and psychomotor retardation",
+              "Flight of ideas, pressured speech, grandiosity, and decreased need for sleep without fatigue",
+              "Brief 3-day tearfulness after childbirth with full preservation of daily functioning",
+              "Chronic fluctuating mood shifts for 3 years without meeting criteria for a major depressive episode"
+            ],
+            correctIndex: 0
+          },
+          {
+            statusLabel: "STAGE 2 OF 5 · DSM-5 CRITERIA",
+            headline: "Applying DSM-5 Criteria for Major Depressive Episode",
+            observation: "Chart review shows Clarissa has experienced five or more depressive symptoms nearly every day for the past 5 weeks, causing marked distress and impaired work/self-care, with no history of mania or hypomania.",
+            nurseDialogue: "“Your symptoms have been going on for five weeks now and have made it hard to get through daily routines.”",
+            patientDialogue: "“It's been like this for over a month, and I've never had periods of high-energy mania.”",
+            question: "Which DSM-5 feature supports a diagnosis of Major Depressive Disorder?",
+            options: [
+              "Symptoms present nearly every day for at least 2 weeks causing significant distress or impairment, with no history of mania or hypomania",
+              "Presence of a manic episode lasting at least 7 days regardless of depressive symptoms",
+              "Mood symptoms lasting only 48 hours after an acute medical illness",
+              "History of hypomanic symptoms without any episode meeting major depression criteria"
+            ],
+            correctIndex: 0
+          },
+          {
+            statusLabel: "STAGE 3 OF 5 · THERAPEUTIC COMMUNICATION",
+            headline: "Responding Therapeutically to Hopelessness & Worthlessness",
+            observation: "Clarissa looks down and expresses feeling like a burden with no future.",
+            nurseDialogue: "“Clarissa, I want to stay with you and listen to how difficult things have felt lately.”",
+            patientDialogue: "“What's the point of talking? Nothing is going to change anyway. I'm just a burden to everyone.”",
+            question: "Which therapeutic response best supports Clarissa?",
+            options: [
+              "“It sounds heavy to carry all of that alone. Let's take things one small step at a time right here together.”",
+              "“Don't say that—you have so much to be grateful for and things always get better eventually.”",
+              "“Why do you feel like a burden when your family brought you here to get help?”",
+              "“If you don't want to talk right now, I'll come back in a few hours when you feel more cheerful.”"
+            ],
+            correctIndex: 0
+          },
+          {
+            statusLabel: "STAGE 4 OF 5 · PHARMACOLOGY",
+            headline: "Initiating SSRI Therapy Safely",
+            observation: "Morning sertraline is ordered. Clarissa asks why she does not feel any relief after her first dose.",
+            nurseDialogue: "“We've started your morning sertraline. Let's talk about what to expect as your body adjusts to the medication.”",
+            patientDialogue: "“I took it this morning, and I still feel completely numb and hopeless. Does this medicine even work?”",
+            question: "Which teaching point is most accurate when starting an SSRI?",
+            options: [
+              "Explain that mood improvement typically takes several weeks, while close monitoring for side effects and suicidal thoughts continues",
+              "Tell her that full antidepressant relief occurs within the first 24 hours of the initial dose",
+              "Advise her to double the dose tonight if she still feels depressed by evening",
+              "Inform her that suicide risk disappears completely as soon as energy starts returning"
+            ],
+            correctIndex: 0
+          },
+          {
+            statusLabel: "STAGE 5 OF 5 · SAFETY PRECAUTIONS",
+            headline: "Managing Active Suicidal Ideation & Milieu Safety",
+            observation: "Clarissa admits having kept extra pills at home and wanting to sleep forever; her admission bag contains cords and sharps.",
+            nurseDialogue: "“Thank you for telling me about those thoughts. Your safety is our top priority right now.”",
+            patientDialogue: "“Yes... especially at night when I can't sleep. I thought about taking all my remaining pills so I could just sleep forever.”",
+            question: "What is your priority safety nursing action?",
+            options: [
+              "Assess intent/plan/means, institute immediate suicide precautions, remove hazardous items (cords/sharps/extra pills), maintain ordered observation, and verify oral med swallowing",
+              "Ask Clarissa to sign a no-suicide contract and leave her personal medications in her bedside drawer",
+              "Reassure her that inpatient admission alone removes all risk of self-harm",
+              "Place her in an isolated room at the end of the hall with the door locked from the outside"
+            ],
+            correctIndex: 0
+          }
+        ]
+      },
+
+      // CASE 2: MATEO VILLAREAL
+      {
+        number: 2,
+        mrn: "MRN-117-02",
+        name: "Mateo Villareal",
+        age: 31,
+        sex: "Male",
+        admitted: "10:15 PM · Acute Psychiatric Admission",
+        diagnosis: "Bipolar I Disorder, Current Episode Manic, Severe",
+        domainTitle: "Symptoms, DSM-5 Mania, Therapeutic Communication, Pharmacology & Safety",
+        avatarBg: "#fef3c7",
+        avatarAccent: "#92400e",
+        sceneSvg: `
+          <svg viewBox="0 0 600 180" class="w-full h-40 block" role="img" aria-label="Calm low-stimulation inpatient room scene">
+            <rect width="600" height="180" fill="#eef4f2"/>
+            <rect x="0" y="135" width="600" height="45" fill="#cbd5e1"/>
+            <rect x="55" y="42" width="145" height="68" rx="10" fill="#dbeafe" stroke="#93c5fd" stroke-width="2"/>
+            <path d="M75 84 L110 60 L138 78 L165 54 L185 72" fill="none" stroke="#1a5c6b" stroke-width="3" stroke-linecap="round"/>
+            <rect x="235" y="96" width="130" height="42" rx="8" fill="#1e293b"/>
+            <circle cx="300" cy="62" r="14" fill="#b45309"/>
+            <path d="M276 96 C276 80, 324 80, 324 96 Z" fill="#b45309"/>
+            <circle cx="445" cy="70" r="13" fill="#0f2732"/>
+            <path d="M422 104 C422 86, 468 86, 468 104 Z" fill="#0f2732"/>
+          </svg>
+        `,
+        ehr: {
+          complaint: "31-year-old male brought by family after 6 days of minimal sleep (~1–2 hours/night without fatigue), pressured speech, flight of ideas, grandiosity, and impulsive spending.",
+          vitals: { bp: "142/88 mmHg", hr: "102 bpm", temp: "37.2 °C", spo2: "98%", rr: "20/min" },
+          triage: "Rapid, loud, pressured speech shifting rapidly between topics with clang associations and grandiosity; easily distracted by unit noise; poor meal intake for 3 days.",
+          history: "Diagnosed with Bipolar I Disorder at age 22; prior manic hospitalization 2 years ago. Stopped lithium 4 weeks ago; took daily ibuprofen for back soreness with low fluid intake.",
+          labsHtml: `
+            <div class="space-y-2.5">
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="font-bold text-slate-900">Serum Lithium Level (Trough)</div>
+                <p class="text-xs text-slate-700 mt-0.5">1.8 mEq/L (Therapeutic window 0.5–1.5 mEq/L; &gt; 1.5 mEq/L indicates toxicity).</p>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="font-bold text-slate-900">Electrolytes &amp; Renal Function</div>
+                <p class="text-xs text-slate-700 mt-0.5">Serum Na+ 132 mEq/L, Serum Creatinine 1.6 mg/dL.</p>
+              </div>
+            </div>
+          `
+        },
+        stages: [
+          {
+            statusLabel: "STAGE 1 OF 5 · SYMPTOMS",
+            headline: "Recognizing Manic Symptoms & Behavioral Indicators",
+            observation: "Mateo paces rapidly, speaks loudly and fast with shifting topics and clang associations, sleeps 1–2 hours without fatigue, and makes grandiose claims.",
+            nurseDialogue: "“Mateo, I'm Nurse Cruz. Let's look at how fast things have been moving for you over the past week.”",
+            patientDialogue: "“Hospital, crystal, pistol, whistle! Who needs sleep when you have a thousand brilliant ideas at once?!”",
+            question: "Which symptom pattern is characteristic of an acute manic episode?",
+            options: [
+              "Elevated, expansive, or irritable mood with increased energy/activity, decreased need for sleep, pressured speech, flight of ideas, and grandiosity",
+              "Persistent tearfulness, psychomotor retardation, hypersomnia, and feelings of worthlessness for 4 weeks",
+              "Mild 4-day mood elevation with no impairment and no history of mania",
+              "Visual hallucinations only when falling asleep during a fever"
+            ],
+            correctIndex: 0
+          },
+          {
+            statusLabel: "STAGE 2 OF 5 · DSM-5 CRITERIA",
+            headline: "Evaluating DSM-5 Criteria for Bipolar I Mania",
+            observation: "Mateo's mood and energy elevation have lasted 6 days, causing marked impairment in work/judgment and impulsive spending, requiring hospitalization.",
+            nurseDialogue: "“These high-energy days have lasted nearly a week and have disrupted your sleep, work, and daily routines.”",
+            patientDialogue: "“I haven't slept properly in six days and I've been spending money nonstop!”",
+            question: "Which DSM-5 criterion applies to a manic episode in Bipolar I disorder?",
+            options: [
+              "Distinct period of abnormally and persistently elevated, expansive, or irritable mood and increased energy/activity lasting at least 1 week (or any duration if hospitalization is necessary)",
+              "Mood elevation lasting no more than 2 days with zero impact on functioning",
+              "Depressive symptoms lasting at least 2 weeks without any elevated or irritable mood episode",
+              "Symptoms occurring solely as a direct physiological effect of a single cup of coffee"
+            ],
+            correctIndex: 0
+          },
+          {
+            statusLabel: "STAGE 3 OF 5 · THERAPEUTIC COMMUNICATION",
+            headline: "Responding Therapeutically to Grandiosity & Agitation",
+            observation: "Mateo tries to recruit another client into a risky financial scheme and boasts of vast wealth.",
+            nurseDialogue: "“Mateo, unit rules don't allow financial deals with other clients. Let's step over to this quieter area.”",
+            patientDialogue: "“I'm a genius billionaire—anyone who doubts me just doesn't see my vision!”",
+            question: "Which therapeutic approach is most effective during acute mania?",
+            options: [
+              "Use calm, concise, firm limits without arguing or reinforcing grandiose claims, and redirect to a safe low-stimulation activity",
+              "Agree that he is a billionaire so he trusts you and stops approaching other clients",
+              "Debate the facts logically until he admits his claim is unrealistic",
+              "Give lengthy multi-step lectures about hospital rules"
+            ],
+            correctIndex: 0
+          },
+          {
+            statusLabel: "STAGE 4 OF 5 · PHARMACOLOGY",
+            headline: "Managing Lithium Levels, Hydration & Interactions",
+            observation: "Mateo develops coarse hand tremor, nausea, vomiting, diarrhea, slurred speech, and ataxia. Serum lithium is 1.8 mEq/L, Na+ is 132 mEq/L, and creatinine is 1.6 mg/dL after daily ibuprofen use and poor fluid intake.",
+            nurseDialogue: "“Mateo, I see your hands shaking and your balance is unsteady. Let's have you sit safely while I check your chart and notify the provider.”",
+            patientDialogue: "“My stomach's churning... I keep tripping over my own feet... I took ibuprofen for my back and barely drank water.”",
+            question: "What is your priority nursing action regarding lithium pharmacology and labs?",
+            options: [
+              "Hold lithium immediately, notify the provider stat, monitor neurological status/vitals, and maintain consistent fluid and normal sodium intake while avoiding NSAIDs",
+              "Give the next lithium dose with low water and low sodium to keep levels down",
+              "Continue daily ibuprofen and encourage brisk walking despite ataxia",
+              "Wait until next month's routine lab draw to report a lithium level of 1.8 mEq/L"
+            ],
+            correctIndex: 0
+          },
+          {
+            statusLabel: "STAGE 5 OF 5 · SAFETY PRECAUTIONS",
+            headline: "Protecting Nutrition, Rest & Milieu Safety",
+            observation: "Mateo skips meals to pace and make calls, is easily overstimulated by noise, and acts impulsively.",
+            nurseDialogue: "“Here is a finger-food sandwich and water you can hold while we stay in this quieter space.”",
+            patientDialogue: "“Sit down? Who sits when there's a symphony in my head? Food is for slow people!”",
+            question: "Which safety and care measure is essential for Mateo on the unit?",
+            options: [
+              "Reduce environmental stimulation, offer portable high-calorie finger foods and fluids frequently, and monitor for exhaustion, dehydration, and impulsive risk-taking",
+              "Place him in a bright, noisy group room and require him to stay seated until a full plate is cleared",
+              "Restrict fluids throughout the shift so he does not get up to use the bathroom",
+              "Leave him unmonitored in the common area while charting"
+            ],
+            correctIndex: 0
+          }
+        ]
+      },
+
+      // CASE 3: ELENA SORIANO
+      {
+        number: 3,
+        mrn: "MRN-117-03",
+        name: "Elena Soriano",
+        age: 44,
+        sex: "Female",
+        admitted: "06:15 AM · Psychiatric & ECT Unit",
+        diagnosis: "Treatment-Resistant Major Depressive Disorder",
+        domainTitle: "Symptoms, DSM-5 TRD Context, Therapeutic Communication, MAOI & ECT Safety",
+        avatarBg: "#fce7f3",
+        avatarAccent: "#831843",
+        sceneSvg: `
+          <svg viewBox="0 0 600 180" class="w-full h-40 block" role="img" aria-label="Clinical treatment and recovery bay scene">
+            <rect width="600" height="180" fill="#eef2f6"/>
+            <rect x="0" y="135" width="600" height="45" fill="#cbd5e1"/>
+            <rect x="70" y="96" width="180" height="42" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+            <rect x="70" y="86" width="180" height="12" rx="5" fill="#1a5c6b"/>
+            <circle cx="135" cy="68" r="13" fill="#9d174d"/>
+            <path d="M112 92 C112 78, 158 78, 158 92 Z" fill="#9d174d"/>
+            <rect x="360" y="45" width="175" height="84" rx="10" fill="#0f2732"/>
+            <polyline points="380,90 410,90 425,62 442,112 458,90 510,90" fill="none" stroke="#5eead4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        `,
+        ehr: {
+          complaint: "44-year-old female with persistent depressive symptoms unresponsive to prior antidepressant trials; currently taking an MAOI and scheduled for morning Electroconvulsive Therapy (ECT).",
+          vitals: { bp: "122/76 mmHg", hr: "74 bpm", temp: "36.7 °C", spo2: "99%", rr: "16/min" },
+          triage: "NPO since midnight for scheduled ECT. Family brought snacks from home including aged cheddar cheese, cured salami, and a draft/tap drink. Consent signed.",
+          history: "Recurrent major depression without mania; prior antidepressant trials. Currently taking an MAOI; mild seasonal allergies.",
+          labsHtml: `
+            <div class="space-y-2.5">
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="font-bold text-slate-900">Pre-ECT Metabolic &amp; Hematologic Panel</div>
+                <p class="text-xs text-slate-700 mt-0.5">Na+ 140 mEq/L, K+ 4.0 mEq/L, Glucose 92 mg/dL, Hgb 13.1 g/dL, Platelets 260 ×10³/µL.</p>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="font-bold text-slate-900">12-Lead ECG &amp; Baseline Vitals</div>
+                <p class="text-xs text-slate-700 mt-0.5">Normal sinus rhythm at 74 bpm; BP 122/76 mmHg; SpO2 99% on room air.</p>
+              </div>
+            </div>
+          `
+        },
+        stages: [
+          {
+            statusLabel: "STAGE 1 OF 5 · SYMPTOMS",
+            headline: "Assessing Persistent Depressive Symptoms & Functional Burden",
+            observation: "Elena has persistent depressed mood, pervasive low energy, sleep disturbance, and poor concentration that have not responded adequately to prior antidepressant trials.",
+            nurseDialogue: "“Elena, I know you've been dealing with these heavy symptoms for a long time despite trying treatments.”",
+            patientDialogue: "“Even simple mornings feel overwhelming, and nothing I've tried has lifted this weight.”",
+            question: "Which symptom profile aligns with Elena's presentation?",
+            options: [
+              "Persistent depressed mood, low energy, sleep/concentration changes, and functional impairment without adequate response to prior antidepressant trials",
+              "Episodic 5-day elevated mood with rapid speech and decreased need for sleep",
+              "Brief mild tearfulness 4 days after childbirth that resolves spontaneously",
+              "Chronic mood swings for 2 years that never reach major depressive severity"
+            ],
+            correctIndex: 0
+          },
+          {
+            statusLabel: "STAGE 2 OF 5 · DSM-5 CONTEXT",
+            headline: "Reviewing DSM-5 Mood History & Somatic Treatment Role",
+            observation: "Elena meets DSM-5 criteria for recurrent Major Depressive Disorder with severe, persistent symptoms unresponsive to prior medication trials, with no manic or hypomanic history.",
+            nurseDialogue: "“Because your depressive episodes have been severe and resistant to prior medications, ECT is being considered.”",
+            patientDialogue: "“Why is ECT recommended now after those other treatments didn't give me lasting relief?”",
+            question: "Which clinical indication supports considering ECT in Elena's case?",
+            options: [
+              "Severe or treatment-resistant major depressive symptoms (or urgent need for rapid response) after reviewing medical/psychiatric history and obtaining informed consent",
+              "First-line treatment before any assessment, consent, or NPO preparation",
+              "Routine management of mild, transient postpartum blues",
+              "Replacing vital sign and airway monitoring during anesthesia"
+            ],
+            correctIndex: 0
+          },
+          {
+            statusLabel: "STAGE 3 OF 5 · THERAPEUTIC COMMUNICATION",
+            headline: "Addressing Pre-Procedure Anxiety & Memory Concerns",
+            observation: "Elena looks tense before her scheduled ECT treatment and asks what the procedure will feel like.",
+            nurseDialogue: "“It's natural to feel nervous before a procedure. I'll stay with you and explain each step clearly.”",
+            patientDialogue: "“I'm scared about going to sleep for the treatment and worried about what happens afterward.”",
+            question: "Which therapeutic response best supports Elena before ECT?",
+            options: [
+              "Acknowledge her anxiety calmly, give clear factual information about pre-procedure preparation and recovery, and stay present to answer questions",
+              "Dismiss her concerns by telling her there is nothing to be nervous about",
+              "Avoid answering her questions until after she wakes up from anesthesia",
+              "Use complex technical jargon without checking her understanding"
+            ],
+            correctIndex: 0
+          },
+          {
+            statusLabel: "STAGE 4 OF 5 · PHARMACOLOGY",
+            headline: "Preventing Tyramine Crisis & Serotonergic Interactions",
+            observation: "Elena takes an MAOI; family brought aged cheddar cheese, cured salami, and a fermented/draft beverage, and a cold decongestant or switch to another antidepressant is discussed.",
+            nurseDialogue: "“Because you take an MAOI, we must avoid tyramine-rich foods and certain medications or rapid switches.”",
+            patientDialogue: "“I was craving aged cheese and salami—why can't I eat those or take a cold pill?”",
+            question: "Which MAOI pharmacological and dietary precaution is critical?",
+            options: [
+              "Avoid tyramine-rich foods (aged cheeses, cured/fermented meats, tap/draft beer, fermented soy) to prevent hypertensive crisis, and avoid contraindicated serotonergic/sympathomimetic drugs and observe washout rules",
+              "Eat aged cheese and cured meats freely as long as she drinks water with them",
+              "Start an SSRI the very next morning after an MAOI with no washout period",
+              "Take an over-the-counter sympathomimetic decongestant for sinus congestion"
+            ],
+            correctIndex: 0
+          },
+          {
+            statusLabel: "STAGE 5 OF 5 · SAFETY PRECAUTIONS",
+            headline: "Ensuring Perioperative & Post-ECT Safety",
+            observation: "Before ECT, Elena needs pre-procedure prep; afterward, she wakes groggy and asks for water.",
+            nurseDialogue: "“Elena, you're in recovery now. Let's check your airway, gag reflex, and vital signs before giving you anything to drink.”",
+            patientDialogue: "“Where am I? My head feels foggy and I'm thirsty.”",
+            question: "Which combined pre-ECT and post-ECT safety protocol is essential?",
+            options: [
+              "Pre-ECT: NPO after midnight, void, remove nail polish/jewelry, verify consent; Post-ECT: monitor airway/oxygenation/vitals, reorient calmly, and check gag reflex before oral fluids",
+              "Give oral fluids immediately upon waking before checking gag reflex or airway",
+              "Restrain limbs during the seizure and leave the client unattended in recovery",
+              "Skip voiding and keep jewelry and dark nail polish on during treatment"
+            ],
+            correctIndex: 0
+          }
+        ]
+      },
+
+      // CASE 4: CAMILLE REYES
+      {
+        number: 4,
+        mrn: "MRN-117-04",
+        name: "Camille Reyes",
+        age: 29,
+        sex: "Female",
+        admitted: "01:45 PM · Perinatal & Outpatient Psychiatry",
+        diagnosis: "Postpartum Major Depressive Episode vs. Postpartum Blues / Psychosis Screen",
+        domainTitle: "Symptoms, DSM-5 Peripartum Specifier, Theracom, SSRI & Safety",
+        avatarBg: "#dcfce7",
+        avatarAccent: "#14532d",
+        sceneSvg: `
+          <svg viewBox="0 0 600 180" class="w-full h-40 block" role="img" aria-label="Postpartum clinical counseling and infant care safety scene">
+            <rect width="600" height="180" fill="#eef5f0"/>
+            <rect x="0" y="135" width="600" height="45" fill="#cbd5e1"/>
+            <circle cx="210" cy="68" r="14" fill="#166534"/>
+            <path d="M186 104 C186 84, 234 84, 234 104 Z" fill="#166534"/>
+            <rect x="335" y="88" width="95" height="46" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+            <circle cx="382" cy="74" r="11" fill="#1a5c6b"/>
+            <path d="M325 88 L440 88" stroke="#1a5c6b" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        `,
+        ehr: {
+          complaint: "29-year-old mother 4 weeks postpartum presenting with tearfulness, pervasive sadness, guilt, severe fatigue even when the baby sleeps, and fear that she is failing as a mother.",
+          vitals: { bp: "114/70 mmHg", hr: "78 bpm", temp: "36.8 °C", spo2: "99%", rr: "16/min" },
+          triage: "EPDS score elevated; denies hallucinations, delusions, or bizarre behavior; reports intrusive worry about caregiving and fleeting wish to disappear, without intent to harm the infant.",
+          history: "Uncomplicated vaginal delivery 4 weeks ago; breastfeeding infant. Husband supportive but working long shifts. Thyroid panel ordered.",
+          labsHtml: `
+            <div class="space-y-2.5">
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="font-bold text-slate-900">Thyroid Panel (TSH, Free T4)</div>
+                <p class="text-xs text-slate-700 mt-0.5">TSH 2.4 mIU/L, Free T4 1.1 ng/dL (Normal).</p>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="font-bold text-slate-900">CBC</div>
+                <p class="text-xs text-slate-700 mt-0.5">Hgb 11.9 g/dL, WBC 7.1 ×10³/µL, Platelets 285 ×10³/µL.</p>
+              </div>
+            </div>
+          `
+        },
+        stages: [
+          {
+            statusLabel: "STAGE 1 OF 5 · SYMPTOMS",
+            headline: "Distinguishing Postpartum Depression from Postpartum Blues",
+            observation: "Camille is 4 weeks postpartum with persistent sadness, tearfulness, guilt, severe fatigue even when the baby sleeps, and loss of pleasure in caregiving.",
+            nurseDialogue: "“Camille, having a new baby brings huge shifts. Let's look at how long these feelings have lasted and how they affect your day.”",
+            patientDialogue: "“Everyone said baby blues go away in a week or two, but I feel worse every day and can't even enjoy holding my baby.”",
+            question: "Which clinical finding helps distinguish postpartum depression from typical postpartum blues?",
+            options: [
+              "Persistent depressed mood, anhedonia, fatigue, and functional impairment lasting ≥ 2 weeks beyond the brief, mild first ~2 weeks of postpartum blues",
+              "Brief 2-day tearfulness on day 3 postpartum that resolves without impairment",
+              "Hallucinations and disorganized behavior starting on day 2 postpartum",
+              "Elevated mood and 1 hour of sleep with high energy for 6 days"
+            ],
+            correctIndex: 0
+          },
+          {
+            statusLabel: "STAGE 2 OF 5 · DSM-5 CRITERIA",
+            headline: "Applying DSM-5 Peripartum Onset & Medical Evaluation",
+            observation: "Camille meets criteria for a major depressive episode starting during pregnancy or within 4 weeks postpartum; thyroid labs (TSH and Free T4) are ordered to check thyroid status.",
+            nurseDialogue: "“Your symptoms began shortly after delivery, and we also check thyroid labs to rule out thyroid imbalances that can mimic mood changes.”",
+            patientDialogue: "“Could my hormones or thyroid also be part of why I feel so drained?”",
+            question: "Which DSM-5 and diagnostic consideration applies to Camille's evaluation?",
+            options: [
+              "Major depressive episode with peripartum onset (during pregnancy or within 4 weeks postpartum), while evaluating medical/thyroid factors and screening for psychosis/self-harm",
+              "DSM-5 excludes any depressive episode that begins within 4 weeks of childbirth",
+              "Postpartum depression never requires screening for thoughts of self-harm or infant safety",
+              "Thyroid function has no relevance when evaluating postpartum fatigue and mood changes"
+            ],
+            correctIndex: 0
+          },
+          {
+            statusLabel: "STAGE 3 OF 5 · THERAPEUTIC COMMUNICATION",
+            headline: "Responding Empathetically to Maternal Guilt & Self-Blame",
+            observation: "Camille holds her baby tightly, looking tearful and blaming herself for feeling overwhelmed.",
+            nurseDialogue: "“Camille, feeling overwhelmed and exhausted after childbirth does not mean you are failing as a mother.”",
+            patientDialogue: "“I feel like a terrible mom because I'm crying and can't stop worrying I'm going to mess up.”",
+            question: "Which therapeutic response best supports Camille?",
+            options: [
+              "Validate her distress with empathy, normalize seeking support without judgment, and help identify practical coping and rest steps",
+              "Tell her she should feel joyful all the time since her baby is healthy",
+              "Scold her for crying in front of her newborn",
+              "Change the subject immediately whenever she expresses guilt"
+            ],
+            correctIndex: 0
+          },
+          {
+            statusLabel: "STAGE 4 OF 5 · PHARMACOLOGY",
+            headline: "Starting an SSRI Safely During Lactation",
+            observation: "The provider prescribes an SSRI compatible with breastfeeding alongside supportive counseling.",
+            nurseDialogue: "“We're starting an SSRI today. Let's review how long it takes to work, side effects, and what to watch for while nursing.”",
+            patientDialogue: "“Will this medicine help right away, and is it safe while I'm breastfeeding?”",
+            question: "Which SSRI teaching point is accurate for Camille?",
+            options: [
+              "Explain that therapeutic effects take several weeks, review side effects (such as GI upset or sleep changes), and discuss lactation compatibility and infant monitoring with the care team",
+              "Tell her the SSRI cures depression on the first dose and requires zero follow-up",
+              "Advise stopping the SSRI abruptly after 4 days if she feels mild nausea",
+              "Tell her never to monitor her baby's feeding or alertness while taking medication"
+            ],
+            correctIndex: 0
+          },
+          {
+            statusLabel: "STAGE 5 OF 5 · SAFETY PRECAUTIONS",
+            headline: "Assessing Self-Harm/Infant Safety & Nighttime Rest",
+            observation: "Camille reports a fleeting wish to disappear out of sheer exhaustion, denies intent to harm herself or the baby, and wakes for every single night feed.",
+            nurseDialogue: "“Thank you for being honest about wishing you could vanish. Let's check your safety and set up protected rest with your husband.”",
+            patientDialogue: "“I don't want to hurt my baby—I'm just exhausted, and my husband offered to take a night feeding stretch.”",
+            question: "Which safety and care plan is most appropriate?",
+            options: [
+              "Assess self-harm/suicidal ideation and any thoughts of harming the infant, arrange protected nighttime sleep blocks with partner/family support, and provide follow-up and crisis hotline numbers",
+              "Ignore statements about wishing to vanish because she denies intent to harm the baby",
+              "Insist she do every night feeding alone with zero partner support",
+              "Delay follow-up for 6 months regardless of worsening symptoms"
+            ],
+            correctIndex: 0
+          }
+        ]
+      },
+
+      // CASE 5: RAMON ALCANTARA
+      {
+        number: 5,
+        mrn: "MRN-117-05",
+        name: "Ramon Alcantara",
+        age: 35,
+        sex: "Male",
+        admitted: "03:20 PM · Outpatient & Mood Clinic",
+        diagnosis: "Bipolar II Disorder (Hypomanic & Major Depressive Episodes)",
+        domainTitle: "Symptoms, DSM-5 Bipolar II, Theracom, Mood Stabilizers/TCA & Safety",
+        avatarBg: "#ede9fe",
+        avatarAccent: "#4c1d95",
+        sceneSvg: `
+          <svg viewBox="0 0 600 180" class="w-full h-40 block" role="img" aria-label="Outpatient mood clinic consultation room scene">
+            <rect width="600" height="180" fill="#eef1f6"/>
+            <rect x="0" y="135" width="600" height="45" fill="#cbd5e1"/>
+            <rect x="90" y="92" width="140" height="44" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+            <circle cx="160" cy="64" r="13" fill="#5b21b6"/>
+            <path d="M136 92 C136 78, 184 78, 184 92 Z" fill="#5b21b6"/>
+            <rect x="310" y="84" width="180" height="14" rx="4" fill="#334155"/>
+            <rect x="330" y="98" width="140" height="40" rx="4" fill="#1e293b"/>
+          </svg>
+        `,
+        ehr: {
+          complaint: "35-year-old male presenting for mood evaluation after cycles of 4–5 days of elevated/irritable mood, decreased sleep need, and increased project activity without psychosis, alternating with multi-week major depressive episodes.",
+          vitals: { bp: "124/78 mmHg", hr: "76 bpm", temp: "36.7 °C", spo2: "99%", rr: "16/min" },
+          triage: "During hypomanic periods, worked extra hours and launched projects without marked functional ruin or psychosis; during depressive periods, experienced low energy, poor concentration, and depressed mood for 3+ weeks.",
+          history: "Prior TCA trial; evaluated for valproic acid and carbamazepine monitoring and cyclothymia differential.",
+          labsHtml: `
+            <div class="space-y-2.5">
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="font-bold text-slate-900">Valproic Acid &amp; Hepatic/Hematologic Panel</div>
+                <p class="text-xs text-slate-700 mt-0.5">Valproate level 78 µg/mL (Therapeutic 50–120 µg/mL); AST/ALT normal; Platelets 225 ×10³/µL; Ammonia normal.</p>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="font-bold text-slate-900">Carbamazepine &amp; WBC Surveillance</div>
+                <p class="text-xs text-slate-700 mt-0.5">Carbamazepine level 8.4 µg/mL (Therapeutic 4–12 µg/mL); WBC 5.8 ×10³/µL.</p>
+              </div>
+            </div>
+          `
+        },
+        stages: [
+          {
+            statusLabel: "STAGE 1 OF 5 · SYMPTOMS",
+            headline: "Recognizing Hypomanic vs. Major Depressive Symptoms",
+            observation: "Ramon's mood log shows 4–5 day periods of elevated/irritable mood, decreased sleep need, and increased project activity without psychosis, alternating with 3-week periods of low mood, fatigue, and poor concentration.",
+            nurseDialogue: "“Looking at your log, you have clear stretches of elevated energy and sleep need reduction alternating with longer low-mood periods.”",
+            patientDialogue: "“During my high-energy days I get lots done and sleep less, then weeks later I crash into low energy and sadness.”",
+            question: "Which symptom pattern reflects Ramon's hypomanic periods?",
+            options: [
+              "Distinct period of elevated, expansive, or irritable mood and increased energy/activity lasting at least 4 consecutive days without marked functional impairment or psychosis",
+              "Severe mania lasting at least 7 days with psychosis and mandatory hospitalization",
+              "Continuous depressed mood for 3 weeks with no periods of elevated or irritable mood",
+              "Sudden loss of consciousness for 2 minutes followed by post-ictal confusion"
+            ],
+            correctIndex: 0
+          },
+          {
+            statusLabel: "STAGE 2 OF 5 · DSM-5 CRITERIA",
+            headline: "Differentiating Bipolar II from Bipolar I & Cyclothymia",
+            observation: "Ramon has never had a full manic episode or psychosis, has had hypomanic episodes lasting at least 4 days, and has experienced major depressive episodes.",
+            nurseDialogue: "“Because you've had hypomanic episodes and major depressive episodes without a full manic episode, Bipolar II is the key distinction.”",
+            patientDialogue: "“I never lost touch with reality or ended up hospitalized on my high days—how does that fit DSM-5?”",
+            question: "Which DSM-5 criterion defines Bipolar II disorder?",
+            options: [
+              "Criteria met for at least one hypomanic episode (≥ 4 consecutive days) and at least one major depressive episode (≥ 2 weeks), with never a manic episode",
+              "At least one full manic episode with or without major depressive episodes",
+              "Fluctuating hypomanic and depressive symptoms for ≥ 2 years that never meet major depressive episode criteria",
+              "Mood symptoms caused solely by substance intoxication"
+            ],
+            correctIndex: 0
+          },
+          {
+            statusLabel: "STAGE 3 OF 5 · THERAPEUTIC COMMUNICATION",
+            headline: "Collaborating on Mood & Sleep Self-Monitoring",
+            observation: "Ramon seems uncertain about tracking his daily mood and sleep patterns consistently.",
+            nurseDialogue: "“Tracking your sleep hours and mood each day helps you spot early shifts before they become overwhelming.”",
+            patientDialogue: "“I sometimes skip writing things down when I'm busy—why does a simple log matter?”",
+            question: "Which therapeutic response best encourages collaborative self-monitoring?",
+            options: [
+              "Explore practical ways to fit brief daily sleep and mood tracking into his routine and affirm his active role in early relapse prevention",
+              "Tell him he is failing his treatment if he misses a single day on his log",
+              "Dismiss sleep tracking as unnecessary once medication is started",
+              "Lecture him for not keeping a detailed hourly diary every day"
+            ],
+            correctIndex: 0
+          },
+          {
+            statusLabel: "STAGE 4 OF 5 · PHARMACOLOGY",
+            headline: "Surveillance on Valproic Acid, Carbamazepine & TCAs",
+            observation: "Ramon's chart includes valproic acid (LFTs, platelets, ammonia, level), carbamazepine (WBC, rash, level), and prior TCA use (orthostatic hypotension, anticholinergic/cardiac effects, gradual tapering).",
+            nurseDialogue: "“Each medication class has specific lab checks, side effects, and safe tapering rules we review with you.”",
+            patientDialogue: "“I felt dizzy standing up fast on a TCA before, and I know blood tests are checked on mood stabilizers.”",
+            question: "Which pharmacological safety statement is accurate across these agents?",
+            options: [
+              "Monitor valproate LFTs/platelets/ammonia, carbamazepine WBC/rash/levels, and TCA orthostatic BP/anticholinergic/cardiac effects while avoiding abrupt TCA discontinuation",
+              "Stop TCAs abruptly overnight if mild dizziness occurs and skip all blood tests on mood stabilizers",
+              "Ignore fever, sore throat, or rash when taking carbamazepine",
+              "Double valproic acid doses without checking labs or symptoms"
+            ],
+            correctIndex: 0
+          },
+          {
+            statusLabel: "STAGE 5 OF 5 · SAFETY PRECAUTIONS",
+            headline: "Maintaining Long-Term Stability & Safety",
+            observation: "Ramon prepares to leave the clinic after reviewing sleep hygiene, medication adherence, and warning signs.",
+            nurseDialogue: "“Let's review how keeping steady sleep and reaching out early if mood or safety shifts protects your stability.”",
+            patientDialogue: "“I'll stick to my sleep schedule, keep my follow-up visits, and call if things start shifting.”",
+            question: "Which safety and relapse-prevention measure is essential for Ramon?",
+            options: [
+              "Maintain consistent sleep-wake routines, adhere to prescribed treatment and lab monitoring, keep follow-up appointments, and seek prompt care for mood shifts or self-harm thoughts",
+              "Keep irregular sleep hours and stop medications as soon as energy increases",
+              "Avoid clinic follow-up unless an emergency occurs",
+              "Rely on sporadic medication use only when feeling down"
+            ],
+            correctIndex: 0
+          }
+        ]
+      }
+    ];
+
+    const SHEETS_URL_STORAGE_KEY = "ndtc_ncm117_mood_sheets_url";
+    const ATTEMPTS_BACKUP_STORAGE_KEY = "ndtc_ncm117_mood_attempts_backup";
+    const ATTEMPT_LOCK_STORAGE_KEY = "ndtc_ncm117_mood_attempt_lock";
+    const INSTRUCTOR_RESET_PIN = "1170";
+    // Paste your deployed Google Apps Script Web App URL (ending in /exec) below so students auto-connect:
+    const DEFAULT_SHEETS_URL = "";
+    const POINTS_PER_QUESTION = 2;
+    const MAX_TOTAL_POINTS = 50;
+    const MAX_CASE_POINTS = 10;
+
+    const state = {
+      studentName: "",
+      studentId: "",
+      currentCaseIndex: 0,
+      currentStageIndex: 0,
+      selectedOptionIndex: null,
+      activeEhrTab: "complaint",
+      totalXp: 0,
+      correctCount: 0,
+      completedChallenges: 0,
+      sheetsUrl: "",
+      sheetsSyncStatus: "unconfigured",
+      sheetsSyncMessage: "",
+      lastEvaluationPayload: null,
+      caseProgress: CLINICAL_CASES.map(() => ({
+        xpEarned: [0, 0, 0, 0, 0],
+        completed: [false, false, false, false, false],
+        chosenTexts: ["", "", "", "", ""],
+        narrative: []
+      }))
+    };
+
+    function loadSavedSheetsUrl() {
+      try {
+        const saved = localStorage.getItem(SHEETS_URL_STORAGE_KEY);
+        if (saved && saved.trim()) {
+          state.sheetsUrl = saved.trim();
+        } else if (DEFAULT_SHEETS_URL && DEFAULT_SHEETS_URL.trim()) {
+          state.sheetsUrl = DEFAULT_SHEETS_URL.trim();
+          localStorage.setItem(SHEETS_URL_STORAGE_KEY, state.sheetsUrl);
+        } else {
+          state.sheetsUrl = "";
+        }
+      } catch (err) {
+        state.sheetsUrl = (DEFAULT_SHEETS_URL || "").trim();
+      }
+      syncSheetsUrlInputsAndBadges();
+    }
+
+    function persistSheetsUrl(urlValue) {
+      const cleaned = (urlValue || "").trim();
+      state.sheetsUrl = cleaned;
+      try {
+        if (cleaned) {
+          localStorage.setItem(SHEETS_URL_STORAGE_KEY, cleaned);
+        } else {
+          localStorage.removeItem(SHEETS_URL_STORAGE_KEY);
+        }
+      } catch (err) {
+        // Ignore storage errors
+      }
+      syncSheetsUrlInputsAndBadges();
+    }
+
+    function syncSheetsUrlInputsAndBadges() {
+      const hasUrl = Boolean(state.sheetsUrl);
+      const badgeEl = document.getElementById("top-sheets-badge");
+      const summaryEl = document.getElementById("briefing-sheets-summary");
+      const briefingInput = document.getElementById("briefing-sheets-url-input");
+      const modalInput = document.getElementById("modal-sheets-url-input");
+
+      if (badgeEl) badgeEl.textContent = hasUrl ? "Sheets: Ready" : "Sheets Setup";
+      if (summaryEl) {
+        summaryEl.textContent = hasUrl
+          ? "Connected to Apps Script Web App · Scores auto-send on completion"
+          : "No Google Sheets URL configured · Scores save locally on this browser";
+      }
+      if (briefingInput) briefingInput.value = state.sheetsUrl;
+      if (modalInput) modalInput.value = state.sheetsUrl;
+    }
+
+    function toggleBriefingSheetsPanel() {
+      const panel = document.getElementById("briefing-sheets-panel");
+      const chevron = document.getElementById("briefing-sheets-chevron");
+      const isHidden = panel.classList.contains("hidden");
+      panel.classList.toggle("hidden", !isHidden);
+      chevron.textContent = isHidden ? "HIDE −" : "EXPAND +";
+    }
+
+    function saveSheetsUrlFromBriefing() {
+      const inputVal = document.getElementById("briefing-sheets-url-input").value.trim();
+      const statusMsg = document.getElementById("briefing-sheets-status-msg");
+      persistSheetsUrl(inputVal);
+      statusMsg.textContent = inputVal
+        ? "Saved Google Apps Script Web App URL in localStorage."
+        : "Cleared Google Sheets Web App URL.";
+      if (state.lastEvaluationPayload && inputVal) {
+        sendEvaluationToGoogleSheets(state.lastEvaluationPayload);
+      }
+    }
+
+    function saveSheetsUrlFromModal() {
+      const inputVal = document.getElementById("modal-sheets-url-input").value.trim();
+      const feedbackEl = document.getElementById("modal-sheets-feedback");
+      persistSheetsUrl(inputVal);
+      feedbackEl.classList.remove("hidden", "bg-rose-50", "text-rose-800", "border", "border-rose-200");
+      feedbackEl.classList.add("bg-emerald-50", "text-emerald-800", "border", "border-emerald-200");
+      feedbackEl.textContent = inputVal ? "Web App URL saved to this browser." : "Web App URL cleared.";
+      if (state.lastEvaluationPayload && inputVal) {
+        sendEvaluationToGoogleSheets(state.lastEvaluationPayload);
+      }
+    }
+
+    function clearSheetsUrl() {
+      persistSheetsUrl("");
+      const statusMsg = document.getElementById("briefing-sheets-status-msg");
+      if (statusMsg) statusMsg.textContent = "Cleared Google Sheets Web App URL.";
+      const feedbackEl = document.getElementById("modal-sheets-feedback");
+      if (feedbackEl) {
+        feedbackEl.classList.remove("hidden", "bg-emerald-50", "text-emerald-800");
+        feedbackEl.classList.add("bg-amber-50", "text-amber-900", "border", "border-amber-200");
+        feedbackEl.textContent = "Google Sheets URL removed. Attempts will save locally until a new URL is set.";
+      }
+      if (!document.getElementById("screen-certificate").classList.contains("hidden")) {
+        state.sheetsSyncStatus = "unconfigured";
+        state.sheetsSyncMessage = "No Google Sheets URL configured";
+        renderSheetsSyncStatus();
+      }
+    }
+
+    function openSheetsSetupModal() {
+      syncSheetsUrlInputsAndBadges();
+      const feedbackEl = document.getElementById("modal-sheets-feedback");
+      if (feedbackEl) feedbackEl.classList.add("hidden");
+      openModal("sheets-setup-modal");
+    }
+
+    function copyAppsScriptCode() {
+      const codeEl = document.getElementById("apps-script-code-block");
+      const labelEl = document.getElementById("btn-copy-script-label");
+      if (!codeEl) return;
+
+      const range = document.createRange();
+      range.selectNodeContents(codeEl);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+
+      try {
+        document.execCommand("copy");
+        if (labelEl) {
+          labelEl.textContent = "COPIED!";
+          setTimeout(() => {
+            labelEl.textContent = "COPY APPS SCRIPT CODE";
+          }, 1800);
+        }
+      } catch (err) {
+        // Keep selected for manual copy
+      }
+    }
+
+    function buildEvaluationPayload() {
+      const caseScores = CLINICAL_CASES.map((_, idx) =>
+        state.caseProgress[idx].xpEarned.reduce((sum, val) => sum + val, 0)
+      );
+      const decisionLog = [];
+      CLINICAL_CASES.forEach((c, cIdx) => {
+        c.stages.forEach((st, sIdx) => {
+          decisionLog.push({
+            case_number: c.number,
+            patient_name: c.name,
+            stage_number: sIdx + 1,
+            stage_headline: st.headline,
+            recorded_decision: state.caseProgress[cIdx].chosenTexts[sIdx] || "",
+            points_awarded: state.caseProgress[cIdx].xpEarned[sIdx] || 0
+          });
+        });
+      });
+
+      const completedCount = state.caseProgress.reduce(
+        (acc, p) => acc + p.completed.filter(Boolean).length,
+        0
+      );
+      const percentage = Math.round((state.totalXp / MAX_TOTAL_POINTS) * 100);
+
+      return {
+        timestamp: new Date().toISOString(),
+        full_name: state.studentName,
+        student_id: state.studentId,
+        total_xp: state.totalXp,
+        max_xp: MAX_TOTAL_POINTS,
+        percentage: percentage,
+        completed_challenges: completedCount,
+        total_challenges: 25,
+        case_scores: caseScores,
+        decision_log: decisionLog
+      };
+    }
+
+    function saveAttemptLocally(payload, syncState) {
+      try {
+        const raw = localStorage.getItem(ATTEMPTS_BACKUP_STORAGE_KEY);
+        const list = raw ? JSON.parse(raw) : [];
+        const entry = {
+          saved_at: new Date().toISOString(),
+          sync_status: syncState,
+          payload: payload
+        };
+        const existingIdx = list.findIndex(
+          (item) =>
+            item.payload &&
+            item.payload.student_id === payload.student_id &&
+            item.payload.timestamp === payload.timestamp
+        );
+        if (existingIdx >= 0) {
+          list[existingIdx] = entry;
+        } else {
+          list.unshift(entry);
+        }
+        localStorage.setItem(ATTEMPTS_BACKUP_STORAGE_KEY, JSON.stringify(list.slice(0, 50)));
+      } catch (err) {
+        // Ignore storage errors
+      }
+    }
+
+    function renderSheetsSyncStatus() {
+      const dotEl = document.getElementById("sheets-sync-dot");
+      const statusEl = document.getElementById("sheets-sync-status-text");
+      const detailEl = document.getElementById("sheets-sync-detail-text");
+      if (!dotEl || !statusEl || !detailEl) return;
+
+      dotEl.className = "w-2.5 h-2.5 rounded-full mt-1.5 shrink-0";
+
+      if (!state.sheetsUrl || state.sheetsSyncStatus === "unconfigured") {
+        dotEl.classList.add("bg-slate-400");
+        statusEl.textContent = "No Google Sheets URL configured";
+        detailEl.textContent = "Attempt is saved locally in this browser. Add a Web App URL in Sheets Setup to sync.";
+      } else if (state.sheetsSyncStatus === "sending") {
+        dotEl.classList.add("bg-amber-400", "animate-pulse");
+        statusEl.textContent = "Sending to Google Sheets...";
+        detailEl.textContent = "Transmitting evaluation payload to the configured Apps Script Web App.";
+      } else if (state.sheetsSyncStatus === "sent") {
+        dotEl.classList.add("bg-emerald-500");
+        statusEl.textContent = "Sent to Google Sheets";
+        detailEl.textContent = state.sheetsSyncMessage || "Evaluation payload dispatched and backed up locally.";
+      } else {
+        dotEl.classList.add("bg-amber-500");
+        statusEl.textContent = "Queued / Saved locally — Retry Send";
+        detailEl.textContent = state.sheetsSyncMessage || "Network or script endpoint issue. Safe local backup preserved.";
+      }
+    }
+
+    function sendEvaluationToGoogleSheets(payload) {
+      const targetPayload = payload || state.lastEvaluationPayload || buildEvaluationPayload();
+      state.lastEvaluationPayload = targetPayload;
+
+      if (!state.sheetsUrl) {
+        state.sheetsSyncStatus = "unconfigured";
+        state.sheetsSyncMessage = "No Google Sheets URL configured";
+        saveAttemptLocally(targetPayload, "unconfigured");
+        renderSheetsSyncStatus();
+        return;
+      }
+
+      state.sheetsSyncStatus = "sending";
+      state.sheetsSyncMessage = "Attempting transmission to Google Apps Script...";
+      saveAttemptLocally(targetPayload, "queued");
+      renderSheetsSyncStatus();
+
+      fetch(state.sheetsUrl, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(targetPayload)
+      })
+        .then(() => {
+          state.sheetsSyncStatus = "sent";
+          state.sheetsSyncMessage = `Dispatched at ${new Date().toLocaleTimeString()} · Backed up locally.`;
+          saveAttemptLocally(targetPayload, "sent");
+          renderSheetsSyncStatus();
+        })
+        .catch(() => {
+          state.sheetsSyncStatus = "queued";
+          state.sheetsSyncMessage = "Unable to reach Web App endpoint. Saved locally — click Retry Send.";
+          saveAttemptLocally(targetPayload, "queued");
+          renderSheetsSyncStatus();
+        });
+    }
+
+    function retrySendToGoogleSheets() {
+      loadSavedSheetsUrl();
+      if (!state.sheetsUrl) {
+        openSheetsSetupModal();
+        return;
+      }
+      const payload = state.lastEvaluationPayload || buildEvaluationPayload();
+      sendEvaluationToGoogleSheets(payload);
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      loadSavedSheetsUrl();
+      checkExistingAttemptLock();
+    });
+
+    function checkExistingAttemptLock() {
+      try {
+        const rawLock = localStorage.getItem(ATTEMPT_LOCK_STORAGE_KEY);
+        if (!rawLock) return;
+        const lockData = JSON.parse(rawLock);
+        if (lockData && lockData.locked) {
+          document.getElementById("locked-student-name").textContent = lockData.full_name || "--";
+          document.getElementById("locked-student-id").textContent = lockData.student_id || "--";
+          document.getElementById("locked-score").textContent = `${lockData.total_xp || 0} / ${MAX_TOTAL_POINTS} pts (${lockData.percentage || 0}%)`;
+          document.getElementById("screen-briefing").classList.add("hidden");
+          document.getElementById("screen-workstation").classList.add("hidden");
+          document.getElementById("screen-certificate").classList.add("hidden");
+          document.getElementById("screen-locked").classList.remove("hidden");
+        }
+      } catch (err) {
+        // Ignore storage read errors
+      }
+    }
+
+    function viewLockedSummary() {
+      try {
+        const rawLock = localStorage.getItem(ATTEMPT_LOCK_STORAGE_KEY);
+        if (!rawLock) return;
+        const lockData = JSON.parse(rawLock);
+        state.studentName = lockData.full_name || "";
+        state.studentId = lockData.student_id || "";
+        state.totalXp = lockData.total_xp || 0;
+        state.correctCount = lockData.correct_count || 0;
+        if (Array.isArray(lockData.case_scores)) {
+          lockData.case_scores.forEach((pts, idx) => {
+            if (state.caseProgress[idx]) {
+              state.caseProgress[idx].xpEarned = [pts, 0, 0, 0, 0];
+            }
+          });
+        }
+        document.getElementById("screen-locked").classList.add("hidden");
+        showFinalCertificate(true);
+      } catch (err) {
+        // Ignore error
+      }
+    }
+
+    function promptInstructorReset() {
+      document.getElementById("instructor-pin-input").value = "";
+      document.getElementById("reset-pin-error").classList.add("hidden");
+      openModal("reset-pin-modal");
+    }
+
+    function confirmInstructorReset() {
+      const entered = document.getElementById("instructor-pin-input").value.trim();
+      if (entered !== INSTRUCTOR_RESET_PIN) {
+        document.getElementById("reset-pin-error").classList.remove("hidden");
+        return;
+      }
+      try {
+        localStorage.removeItem(ATTEMPT_LOCK_STORAGE_KEY);
+      } catch (err) {
+        // Ignore storage error
+      }
+      closeModal("reset-pin-modal");
+      restartShift();
+    }
+
+    document.getElementById("registration-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const nameInput = document.getElementById("student-name").value.trim();
+      const idInput = document.getElementById("student-id").value.trim();
+      const errBox = document.getElementById("reg-error");
+
+      if (!nameInput || !idInput) {
+        errBox.classList.remove("hidden");
+        return;
+      }
+      errBox.classList.add("hidden");
+      state.studentName = nameInput;
+      state.studentId = idInput;
+
+      seedNarrativeIfEmpty(0);
+
+      document.getElementById("screen-briefing").classList.add("hidden");
+      document.getElementById("screen-workstation").classList.remove("hidden");
+      document.getElementById("workstation-nurse-badge").textContent = `${state.studentName} (${state.studentId})`;
+
+      renderWorkstation();
+    });
+
+    function seedNarrativeIfEmpty(caseIdx) {
+      const prog = state.caseProgress[caseIdx];
+      const c = CLINICAL_CASES[caseIdx];
+      if (prog.narrative.length === 0) {
+        prog.narrative.push({
+          time: c.admitted.split("·")[0].trim(),
+          title: "Admission & Chart Opened",
+          text: c.ehr.complaint
+        });
+      }
+    }
+
+    document.querySelectorAll(".ehr-tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.activeEhrTab = btn.getAttribute("data-ehr-tab");
+        renderEhrTab();
+      });
+    });
+
+    function renderWorkstation() {
+      const currentCase = CLINICAL_CASES[state.currentCaseIndex];
+      const currentStage = currentCase.stages[state.currentStageIndex];
+
+      document.getElementById("pill-case").textContent = `CASE ${currentCase.number} OF 5 · ${currentCase.name.toUpperCase()}`;
+      document.getElementById("pill-progress").textContent = `CHALLENGES: ${state.completedChallenges} / 25`;
+
+      renderCaseProgressStrip();
+
+      document.getElementById("ehr-record-id").textContent = currentCase.mrn;
+      document.getElementById("patient-name").textContent = currentCase.name;
+      document.getElementById("patient-demographics").textContent = `Age ${currentCase.age} · ${currentCase.sex}`;
+      document.getElementById("patient-admitted").textContent = `Admitted: ${currentCase.admitted}`;
+      document.getElementById("patient-diagnosis").textContent = currentCase.diagnosis;
+
+      document.getElementById("patient-avatar-box").innerHTML = `
+        <svg viewBox="0 0 64 64" class="w-full h-full">
+          <rect width="64" height="64" fill="${currentCase.avatarBg}"/>
+          <circle cx="32" cy="24" r="11" fill="${currentCase.avatarAccent}"/>
+          <path d="M14 58 C14 42, 50 42, 50 58 Z" fill="${currentCase.avatarAccent}" opacity="0.88"/>
+        </svg>
+      `;
+
+      renderEhrTab();
+      renderNarrativeLog();
+
+      document.getElementById("stage-badge").textContent = `STAGE ${state.currentStageIndex + 1} OF 5`;
+      document.getElementById("stage-status-label").textContent = currentStage.statusLabel;
+      document.getElementById("stage-headline").textContent = currentStage.headline;
+      document.getElementById("scene-illustration").innerHTML = currentCase.sceneSvg;
+      document.getElementById("stage-observation").textContent = currentStage.observation;
+      document.getElementById("dialogue-nurse").textContent = currentStage.nurseDialogue;
+      document.getElementById("dialogue-patient").textContent = currentStage.patientDialogue;
+      document.getElementById("challenge-question").textContent = currentStage.question;
+
+      const optionsContainer = document.getElementById("challenge-options");
+      optionsContainer.innerHTML = "";
+      const letters = ["A", "B", "C", "D"];
+
+      currentStage.options.forEach((optText, idx) => {
+        const isSelected = state.selectedOptionIndex === idx;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.setAttribute("role", "radio");
+        btn.setAttribute("aria-checked", isSelected ? "true" : "false");
+        btn.className = `w-full text-left p-3.5 rounded-xl border transition flex items-start gap-3 cursor-pointer ${
+          isSelected
+            ? "border-[#1a5c6b] bg-teal-50/90 ring-2 ring-[#1a5c6b]/30 shadow-xs"
+            : "border-slate-200 bg-white hover:bg-slate-50 hover:border-slate-300"
+        }`;
+        btn.innerHTML = `
+          <span class="w-6 h-6 rounded-lg text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5 ${
+            isSelected ? "bg-[#1a5c6b] text-white" : "bg-slate-100 text-slate-700"
+          }">${letters[idx]}</span>
+          <span class="text-xs sm:text-sm leading-relaxed ${
+            isSelected ? "font-semibold text-[#0f2732]" : "text-slate-800"
+          }">${optText}</span>
+        `;
+        btn.addEventListener("click", () => {
+          state.selectedOptionIndex = idx;
+          document.getElementById("selection-warning").classList.add("hidden");
+          renderWorkstation();
+        });
+        optionsContainer.appendChild(btn);
+      });
+
+      renderDecisionLog();
+    }
+
+    function renderCaseProgressStrip() {
+      const strip = document.getElementById("case-progress-pills");
+      strip.innerHTML = CLINICAL_CASES.map((c, idx) => {
+        const prog = state.caseProgress[idx];
+        const allDone = prog.completed.every(Boolean);
+        const isCurrent = idx === state.currentCaseIndex;
+        let badgeStyle = "bg-slate-100 text-slate-500 border-slate-200";
+        let statusIcon = `${c.number}.`;
+        if (allDone) {
+          badgeStyle = "bg-emerald-50 text-emerald-800 border-emerald-300";
+          statusIcon = "✓";
+        } else if (isCurrent) {
+          badgeStyle = "bg-[#0f2732] text-white border-[#0f2732] shadow-xs";
+        }
+        return `
+          <span class="px-3 py-1 rounded-full border text-xs font-bold flex items-center gap-1.5 ${badgeStyle}">
+            <span>${statusIcon}</span>
+            <span>${c.name.split(" ")[0]}</span>
+          </span>
+        `;
+      }).join("");
+    }
+
+    function renderEhrTab() {
+      const currentCase = CLINICAL_CASES[state.currentCaseIndex];
+      const container = document.getElementById("ehr-tab-content");
+
+      document.querySelectorAll(".ehr-tab-btn").forEach((btn) => {
+        const tab = btn.getAttribute("data-ehr-tab");
+        if (tab === state.activeEhrTab) {
+          btn.classList.add("border-[#1a5c6b]", "text-[#1a5c6b]", "bg-white");
+          btn.classList.remove("border-transparent", "text-slate-500");
+        } else {
+          btn.classList.remove("border-[#1a5c6b]", "text-[#1a5c6b]", "bg-white");
+          btn.classList.add("border-transparent", "text-slate-500");
+        }
+      });
+
+      if (state.activeEhrTab === "complaint") {
+        container.innerHTML = `
+          <div class="font-bold text-slate-900 mb-1">Chief Complaint &amp; Presenting Crisis</div>
+          <p class="text-slate-700">${currentCase.ehr.complaint}</p>
+        `;
+      } else if (state.activeEhrTab === "vitals") {
+        const v = currentCase.ehr.vitals;
+        container.innerHTML = `
+          <div class="grid grid-cols-2 gap-2">
+            <div class="p-2 rounded-lg bg-slate-50 border border-slate-200">
+              <div class="text-[10px] font-bold text-slate-500 uppercase">Blood Pressure</div>
+              <div class="font-mono-code font-bold text-slate-900">${v.bp}</div>
+            </div>
+            <div class="p-2 rounded-lg bg-slate-50 border border-slate-200">
+              <div class="text-[10px] font-bold text-slate-500 uppercase">Heart Rate</div>
+              <div class="font-mono-code font-bold text-slate-900">${v.hr}</div>
+            </div>
+            <div class="p-2 rounded-lg bg-slate-50 border border-slate-200">
+              <div class="text-[10px] font-bold text-slate-500 uppercase">Temperature</div>
+              <div class="font-mono-code font-bold text-slate-900">${v.temp}</div>
+            </div>
+            <div class="p-2 rounded-lg bg-slate-50 border border-slate-200">
+              <div class="text-[10px] font-bold text-slate-500 uppercase">SpO2 / Resp</div>
+              <div class="font-mono-code font-bold text-slate-900">${v.spo2} · ${v.rr}</div>
+            </div>
+          </div>
+        `;
+      } else if (state.activeEhrTab === "triage") {
+        container.innerHTML = `
+          <div class="font-bold text-slate-900 mb-1">Initial Mental Status &amp; Triage Notes</div>
+          <p class="text-slate-700">${currentCase.ehr.triage}</p>
+        `;
+      } else if (state.activeEhrTab === "history") {
+        container.innerHTML = `
+          <div class="font-bold text-slate-900 mb-1">Psychiatric &amp; Medication History</div>
+          <p class="text-slate-700">${currentCase.ehr.history}</p>
+        `;
+      }
+    }
+
+    function renderNarrativeLog() {
+      const prog = state.caseProgress[state.currentCaseIndex];
+      const logBox = document.getElementById("clinical-narrative-log");
+      logBox.innerHTML = prog.narrative.map((entry) => `
+        <div class="p-2.5 rounded-xl bg-white border border-slate-200/80 shadow-2xs">
+          <div class="flex items-center justify-between text-[10px] font-bold text-[#1a5c6b]">
+            <span>${entry.title}</span>
+            <span class="font-mono-code text-slate-400">${entry.time}</span>
+          </div>
+          <p class="text-[11px] text-slate-700 mt-1 leading-relaxed">${entry.text}</p>
+        </div>
+      `).join("");
+      logBox.scrollTop = logBox.scrollHeight;
+    }
+
+    function renderDecisionLog() {
+      const currentCase = CLINICAL_CASES[state.currentCaseIndex];
+      const prog = state.caseProgress[state.currentCaseIndex];
+      const recordedCount = prog.completed.filter(Boolean).length;
+      document.getElementById("case-stage-counter").textContent = `Recorded: ${recordedCount} / 5`;
+
+      const list = document.getElementById("decision-log-list");
+      list.innerHTML = currentCase.stages.map((st, idx) => {
+        const done = prog.completed[idx];
+        const isCurrent = idx === state.currentStageIndex;
+        if (done) {
+          return `
+            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10px] font-extrabold text-[#1a5c6b] uppercase">Stage ${idx + 1} · Recorded</span>
+                <span class="px-2 py-0.5 rounded bg-slate-200 text-slate-700 font-mono-code text-[10px] font-bold">LOGGED</span>
+              </div>
+              <div class="text-xs font-semibold text-slate-800">${st.headline}</div>
+              <div class="text-[11px] text-slate-600 line-clamp-2">Recorded: ${prog.chosenTexts[idx]}</div>
+            </div>
+          `;
+        }
+        return `
+          <div class="p-2.5 rounded-xl border flex items-center justify-between gap-2 ${
+            isCurrent ? "bg-teal-50/60 border-[#1a5c6b]/50" : "bg-slate-50 border-slate-200/70 opacity-75"
+          }">
+            <div class="min-w-0">
+              <div class="text-[10px] font-bold uppercase ${isCurrent ? "text-[#1a5c6b]" : "text-slate-500"}">
+                Stage ${idx + 1} · ${isCurrent ? "Active Decision" : "Pending"}
+              </div>
+              <div class="text-xs font-medium text-slate-700 truncate">${st.headline}</div>
+            </div>
+            <span class="text-[10px] font-mono-code font-semibold text-slate-500 shrink-0">
+              ${isCurrent ? "IN PROGRESS" : "LOCKED"}
+            </span>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function submitClinicalDecision() {
+      if (state.selectedOptionIndex === null) {
+        document.getElementById("selection-warning").classList.remove("hidden");
+        return;
+      }
+
+      const currentCase = CLINICAL_CASES[state.currentCaseIndex];
+      const currentStage = currentCase.stages[state.currentStageIndex];
+      const prog = state.caseProgress[state.currentCaseIndex];
+
+      const isCorrect = state.selectedOptionIndex === currentStage.correctIndex;
+      const chosenText = currentStage.options[state.selectedOptionIndex];
+
+      if (!prog.completed[state.currentStageIndex]) {
+        prog.completed[state.currentStageIndex] = true;
+        prog.chosenTexts[state.currentStageIndex] = chosenText;
+        state.completedChallenges += 1;
+
+        if (isCorrect) {
+          prog.xpEarned[state.currentStageIndex] = POINTS_PER_QUESTION;
+          state.totalXp += POINTS_PER_QUESTION;
+          state.correctCount += 1;
+        }
+
+        prog.narrative.push({
+          time: `Stage ${state.currentStageIndex + 1}`,
+          title: `Decision Recorded: ${currentStage.headline}`,
+          text: `Recorded: ${chosenText}`
+        });
+      }
+
+      state.selectedOptionIndex = null;
+
+      if (state.currentStageIndex < currentCase.stages.length - 1) {
+        state.currentStageIndex += 1;
+        renderWorkstation();
+      } else if (state.currentCaseIndex < CLINICAL_CASES.length - 1) {
+        state.currentCaseIndex += 1;
+        state.currentStageIndex = 0;
+        state.activeEhrTab = "complaint";
+        seedNarrativeIfEmpty(state.currentCaseIndex);
+        renderWorkstation();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        showFinalCertificate();
+      }
+    }
+
+    function openRefModal(tabKey) {
+      const currentCase = CLINICAL_CASES[state.currentCaseIndex];
+      const titleEl = document.getElementById("ref-modal-title");
+      const bodyEl = document.getElementById("ref-modal-body");
+
+      document.querySelectorAll(".ref-modal-tab").forEach((btn) => {
+        const key = btn.getAttribute("data-ref-tab");
+        if (key === tabKey) {
+          btn.classList.add("border-[#1a5c6b]", "text-[#1a5c6b]", "bg-white");
+          btn.classList.remove("border-transparent", "text-slate-500");
+        } else {
+          btn.classList.remove("border-[#1a5c6b]", "text-[#1a5c6b]", "bg-white");
+          btn.classList.add("border-transparent", "text-slate-500");
+        }
+      });
+
+      if (tabKey === "labs") {
+        titleEl.textContent = `DIAGNOSTIC LABS & THERAPEUTIC LEVELS · ${currentCase.name.toUpperCase()}`;
+        bodyEl.innerHTML = currentCase.ehr.labsHtml + `
+          <div class="mt-4 p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700">
+            <strong>Unit Therapeutic Reference Ranges:</strong> Lithium: <code>0.5–1.5 mEq/L</code> · Valproic Acid: <code>50–120 µg/mL</code> · Carbamazepine: <code>4–12 µg/mL</code> · Serum Na+: <code>135–145 mEq/L</code> · Serum Creatinine: <code>0.6–1.2 mg/dL</code>.
+          </div>
+        `;
+      } else {
+        titleEl.textContent = REFERENCE_GUIDES[tabKey].title;
+        bodyEl.innerHTML = REFERENCE_GUIDES[tabKey].html;
+      }
+
+      openModal("ref-modal");
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.remove("hidden");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add("hidden");
+    }
+    function showFinalCertificate(isReadOnlyReplay = false) {
+      document.getElementById("screen-workstation").classList.add("hidden");
+      document.getElementById("screen-locked").classList.add("hidden");
+      document.getElementById("screen-certificate").classList.remove("hidden");
+      document.getElementById("pill-case").textContent = "SHIFT COMPLETE · 5 OF 5 CASES";
+      document.getElementById("pill-progress").textContent = "CHALLENGES: 25 / 25";
+
+      const accuracy = Math.round((state.correctCount / 25) * 100);
+      const today = new Date().toLocaleDateString("en-PH", {
+        year: "numeric",
+        month: "long",
+        day: "numeric"
+      });
+
+      document.getElementById("cert-student-name").textContent = state.studentName;
+      document.getElementById("cert-student-id").textContent = state.studentId;
+      document.getElementById("cert-date").textContent = `${today} · VERIFIED`;
+      document.getElementById("cert-total-xp").textContent = `${state.totalXp} / ${MAX_TOTAL_POINTS} pts`;
+      document.getElementById("cert-accuracy").textContent = `Clinical Accuracy: ${accuracy}% (${state.correctCount}/25)`;
+
+      const breakdownBox = document.getElementById("cert-domain-breakdown");
+      breakdownBox.innerHTML = CLINICAL_CASES.map((c, idx) => {
+        const prog = state.caseProgress[idx];
+        const domainXp = prog.xpEarned.reduce((a, b) => a + b, 0);
+        const pct = Math.round((domainXp / MAX_CASE_POINTS) * 100);
+        return `
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 mb-2">
+              <div>
+                <span class="text-xs font-extrabold text-[#1a5c6b] uppercase">Case ${c.number}: ${c.name}</span>
+                <div class="text-sm font-bold text-slate-900">${c.domainTitle}</div>
+              </div>
+              <span class="font-mono-code text-xs font-extrabold text-slate-800 bg-white px-3 py-1 rounded-lg border border-slate-200">
+                ${domainXp} / ${MAX_CASE_POINTS} pts (${pct}%)
+              </span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+              <div class="h-full bg-[#1a5c6b] rounded-full" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const payload = buildEvaluationPayload();
+      state.lastEvaluationPayload = payload;
+      if (!isReadOnlyReplay) {
+        try {
+          localStorage.setItem(ATTEMPT_LOCK_STORAGE_KEY, JSON.stringify({
+            locked: true,
+            full_name: state.studentName,
+            student_id: state.studentId,
+            total_xp: state.totalXp,
+            correct_count: state.correctCount,
+            percentage: payload.percentage,
+            case_scores: payload.case_scores,
+            timestamp: payload.timestamp
+          }));
+        } catch (err) {
+          // Ignore storage errors
+        }
+        sendEvaluationToGoogleSheets(payload);
+      }
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function downloadShiftReport() {
+      const accuracy = Math.round((state.correctCount / 25) * 100);
+      const lines = [
+        "====================================================================",
+        "NOTRE DAME OF TACURONG COLLEGE (NDTC) — COLLEGE OF NURSING",
+        "NCM 117 SIMULATION UNIT: CLINICAL DETECTIVE / CASE FILES — MOOD DISORDERS",
+        "====================================================================",
+        `Student Nurse : ${state.studentName}`,
+        `Student ID    : ${state.studentId}`,
+        `Date          : ${new Date().toLocaleString()}`,
+        `Total Score   : ${state.totalXp} / ${MAX_TOTAL_POINTS} pts`,
+        `Accuracy      : ${accuracy}% (${state.correctCount} / 25 decisions)`,
+        "--------------------------------------------------------------------",
+        "CASE-BY-CASE SCORE BREAKDOWN:"
+      ];
+
+      CLINICAL_CASES.forEach((c, idx) => {
+        const domainXp = state.caseProgress[idx].xpEarned.reduce((a, b) => a + b, 0);
+        lines.push(`- Case ${c.number} (${c.name} — ${c.domainTitle}): ${domainXp} / ${MAX_CASE_POINTS} pts`);
+      });
+
+      lines.push("====================================================================");
+      const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `NDTC_NCM117_MoodDisorders_${state.studentId.replace(/[^a-zA-Z0-9]/g, "_")}.txt`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function restartShift() {
+      state.currentCaseIndex = 0;
+      state.currentStageIndex = 0;
+      state.selectedOptionIndex = null;
+      state.activeEhrTab = "complaint";
+      state.totalXp = 0;
+      state.correctCount = 0;
+      state.completedChallenges = 0;
+      state.caseProgress = CLINICAL_CASES.map(() => ({
+        xpEarned: [0, 0, 0, 0, 0],
+        completed: [false, false, false, false, false],
+        chosenTexts: ["", "", "", "", ""],
+        narrative: []
+      }));
+
+      document.getElementById("screen-certificate").classList.add("hidden");
+      document.getElementById("screen-locked").classList.add("hidden");
+      document.getElementById("screen-briefing").classList.remove("hidden");
+      document.getElementById("pill-case").textContent = "SHIFT STANDBY · 5 CASES";
+      document.getElementById("pill-progress").textContent = "CHALLENGES: 0 / 25";
+    }
+  </script>
+</body>
+</html>
